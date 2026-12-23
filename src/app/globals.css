@@ -1,10 +1,41 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex);
+  --font-display: var(--font-bricolage);
+
+  --color-paper: #f4f7f6;
+  --color-ink: #12302f;
+  --color-ink-soft: #4a6462;
+  --color-line: #dce5e3;
+  --color-teal: #0f7a6c;
+  --color-teal-deep: #0b5c52;
+  --color-cold: #3b6fd8;
+  --color-warm: #e8962e;
+  --color-hot: #d63b2f;
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* The thermal scale: the product's signature, used sparingly. */
+/* Stops match the 34–39 °C scale: cold below 35.5 (30%), in range to 37.5 (70%). */
+.thermal { background: linear-gradient(90deg, #3b6fd8 0%, #3b6fd8 20%, #0f7a6c 36%, #0f7a6c 64%, #e8962e 78%, #d63b2f 100%); }
+
+:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px) rotate(var(--r, 0deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); } }
+.phone-rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .phone-rise { animation: none; }
 }

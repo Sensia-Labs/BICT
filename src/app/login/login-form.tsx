@@ -3,23 +3,22 @@
 import { useActionState } from "react";
 import { login } from "../actions";
 
+const field = "mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 outline-none transition-colors focus:border-teal";
+
 export function LoginForm() {
   const [state, action, pending] = useActionState(login, undefined);
   return (
-    <form action={action} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <form action={action} className="mt-8 space-y-5">
       <label className="block">
         <span className="text-sm font-medium">Email</span>
-        <input name="email" type="email" required defaultValue="staff@bict.local"
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" />
+        <input name="email" type="email" autoComplete="email" required defaultValue="staff@bict.local" className={field} />
       </label>
       <label className="block">
         <span className="text-sm font-medium">Password</span>
-        <input name="password" type="password" required
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20" />
+        <input name="password" type="password" autoComplete="current-password" required className={field} />
       </label>
-      {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
-      <button disabled={pending}
-        className="w-full rounded-lg bg-teal-600 py-2.5 font-medium text-white hover:bg-teal-700 disabled:opacity-60">
+      {state?.error && <p role="alert" className="text-sm text-hot">{state.error}</p>}
+      <button disabled={pending} className="w-full rounded-lg bg-ink py-3 font-medium text-white transition-colors hover:bg-teal-deep disabled:opacity-60">
         {pending ? "Signing in…" : "Sign in"}
       </button>
     </form>

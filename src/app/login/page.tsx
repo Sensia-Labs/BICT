@@ -1,16 +1,30 @@
+import Link from "next/link";
+import { Brand } from "@/components/brand";
+import { Phone } from "@/components/landing/phone";
+import { LiveScreen } from "@/components/landing/screens";
 import { LoginForm } from "./login-form";
 
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-600 text-lg font-bold text-white">B</div>
-          <h1 className="text-2xl font-semibold">B-ICT Monitor</h1>
-          <p className="mt-1 text-sm text-slate-500">Staff sign-in</p>
+    <main className="grid min-h-screen bg-paper lg:grid-cols-2">
+      <div className="flex flex-col justify-between p-6 sm:p-10">
+        <Brand />
+        <div className="mx-auto w-full max-w-sm py-12">
+          <h1 className="font-display text-3xl font-semibold">Sign in</h1>
+          <p className="mt-2 text-ink-soft">For care staff monitoring a B-ICT garment.</p>
+          <LoginForm />
+          <p className="mt-6 rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink-soft">
+            Demo account: <span className="font-medium text-ink">staff@bict.local</span> with password <span className="font-medium text-ink">bict1234</span>
+          </p>
         </div>
-        <LoginForm />
-        <p className="mt-6 text-center text-xs text-slate-400">Demo account: staff@bict.local / bict1234</p>
+        <Link href="/" className="text-sm text-ink-soft hover:text-ink">Back to the B-ICT website</Link>
+      </div>
+      <div className="relative hidden overflow-hidden bg-ink lg:block">
+        <div className="thermal absolute inset-x-0 bottom-0 h-2" />
+        <div className="flex h-full flex-col justify-between gap-10 p-12 text-white">
+          <Phone className="mx-auto mt-6" style={{ transform: "rotate(3deg)" }}><LiveScreen /></Phone>
+          <p className="max-w-md font-display text-4xl font-semibold leading-tight">Five zones. Every two seconds. One screen for the whole team.</p>
+        </div>
       </div>
     </main>
   );

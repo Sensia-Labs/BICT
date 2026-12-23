@@ -7,8 +7,8 @@ export function AckButton({ id }: { id: number }) {
   const [pending, start] = useTransition();
   return (
     <button disabled={pending} onClick={() => start(() => acknowledgeAlert(id))}
-      className="rounded-lg border border-teal-600 px-3 py-1 text-sm font-medium text-teal-700 hover:bg-teal-50 disabled:opacity-50">
-      {pending ? "…" : "Acknowledge"}
+      className="rounded-lg bg-ink px-3 py-1.5 text-sm font-medium text-white hover:bg-teal-deep disabled:opacity-50">
+      {pending ? "Acknowledging…" : "Acknowledge"}
     </button>
   );
 }

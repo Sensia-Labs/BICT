@@ -2,25 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Bell, History, Settings } from "lucide-react";
+import { Activity, Bell, LineChart, Settings } from "lucide-react";
 
 const items = [
-  { href: "/", label: "Live", icon: Activity },
+  { href: "/dashboard", label: "Live", icon: Activity },
   { href: "/alerts", label: "Alerts", icon: Bell },
-  { href: "/history", label: "History", icon: History },
+  { href: "/history", label: "History", icon: LineChart },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-export function Nav() {
+export function Nav({ alerts = 0 }: { alerts?: number }) {
   const path = usePathname();
   return (
-    <nav className="flex gap-1">
+    <nav className="flex gap-1 lg:flex-col">
       {items.map(({ href, label, icon: Icon }) => {
-        const active = href === "/" ? path === "/" || path.startsWith("/zones") : path.startsWith(href);
+        const active = href === "/dashboard" ? path === href || path.startsWith("/zones") : path.startsWith(href);
         return (
-          <Link key={href} href={href}
-            className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${active ? "bg-teal-50 text-teal-700" : "text-slate-600 hover:bg-slate-100"}`}>
-            <Icon size={16} /> <span className="hidden sm:inline">{label}</span>
+          <Link key={href} href={href} aria-current={active ? "page" : undefined}
+            className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              active ? "bg-white text-ink shadow-[0_1px_0_#dce5e3,0_0_0_1px_#dce5e3]" : "text-ink-soft hover:text-ink"}`}>
+            <Icon size={17} strokeWidth={active ? 2.25 : 1.75} />
+            <span className="hidden sm:inline">{label}</span>
+            {label === "Alerts" && alerts > 0 && (
+              <span className="ml-auto rounded-full bg-hot px-1.5 text-xs font-semibold text-white tnum">{alerts}</span>
+            )}
           </Link>
         );
       })}

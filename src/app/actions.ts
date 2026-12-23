@@ -23,7 +23,7 @@ export async function login(_: { error?: string } | undefined, form: FormData) {
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 12,
   });
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function logout() {

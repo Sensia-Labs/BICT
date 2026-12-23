@@ -4,7 +4,7 @@ import { db, schema } from "@/db";
 import { logout } from "@/app/actions";
 import { requireUser } from "@/lib/auth";
 import { THRESHOLDS as T, THRESHOLDS_CLINICALLY_VALIDATED } from "@/lib/thresholds";
-import { Card } from "@/components/ui";
+import { PageHeader, Panel as Card } from "@/components/ui";
 import { GpsToggle } from "./gps-toggle";
 
 async function Account() {
@@ -12,9 +12,9 @@ async function Account() {
   return (
     <Card title="Account">
       <p className="font-medium">{user.name}</p>
-      <p className="text-sm text-slate-500">{user.email}</p>
+      <p className="text-sm text-ink-soft">{user.email}</p>
       <form action={logout} className="mt-4">
-        <button className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm hover:bg-slate-50">Sign out</button>
+        <button className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium hover:border-ink">Sign out</button>
       </form>
     </Card>
   );
@@ -32,7 +32,7 @@ async function Device() {
 export default function SettingsPage() {
   return (
     <>
-      <h1 className="mb-6 text-2xl font-semibold">Settings</h1>
+      <PageHeader title="Settings" />
       <div className="grid gap-6 md:grid-cols-2">
         <Suspense><Account /></Suspense>
         <Suspense><Device /></Suspense>
@@ -45,7 +45,7 @@ export default function SettingsPage() {
             <Item k="Battery low" v={`${T.batteryLowPct} %`} />
           </dl>
           {!THRESHOLDS_CLINICALLY_VALIDATED && (
-            <p className="mt-4 text-xs text-amber-700">Placeholder values. They must be validated by health professionals before real use.</p>
+            <p className="mt-4 text-xs text-[#8a520f]">Placeholder values. They must be validated by health professionals before real use.</p>
           )}
         </Card>
       </div>
@@ -54,5 +54,5 @@ export default function SettingsPage() {
 }
 
 function Item({ k, v }: { k: string; v: string }) {
-  return <div><dt className="text-slate-500">{k}</dt><dd className="font-medium">{v}</dd></div>;
+  return <div><dt className="text-ink-soft">{k}</dt><dd className="font-display text-lg font-semibold tnum">{v}</dd></div>;
 }
