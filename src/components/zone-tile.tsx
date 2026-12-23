@@ -7,7 +7,7 @@ import { scalePos, toneLabel, toneText, zoneTone } from "@/lib/status";
 export function ZoneTile({ z }: { z: Zone }) {
   const tone = zoneTone(z);
   return (
-    <Link href={`/zones/${z.id}`} className="group block rounded-xl border border-line p-4 transition-colors hover:border-teal">
+    <Link href={`/zones/${z.id}`} className="group block rounded-xl border border-line p-4 transition-colors hover:border-brand">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-xs font-medium text-ink-soft">{z.id}</p>

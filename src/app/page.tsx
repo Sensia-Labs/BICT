@@ -14,21 +14,21 @@ export default function Landing() {
     <div className="overflow-x-clip bg-white">
       {/* Floating pill navigation */}
       <div className="fixed inset-x-0 top-4 z-50 px-4">
-        <nav className="mx-auto flex max-w-3xl items-center justify-between rounded-full border border-line bg-white/80 py-2 pl-5 pr-2 shadow-[0_10px_30px_-15px_rgba(18,48,47,.3)] backdrop-blur-md">
+        <nav className="mx-auto flex max-w-3xl items-center justify-between rounded-full border border-line bg-white/80 py-2 pl-5 pr-2 shadow-[0_10px_30px_-15px_rgba(35,30,69,.3)] backdrop-blur-md">
           <Brand />
           <div className="hidden items-center gap-7 text-sm text-ink-soft md:flex">
             <a href="#features" className="hover:text-ink">Features</a>
             <a href="#how" className="hover:text-ink">How it works</a>
             <a href="#safety" className="hover:text-ink">Safety</a>
           </div>
-          <Link href="/login" className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-teal-deep">Sign in</Link>
+          <Link href="/login" className="rounded-full bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-deep">Sign in</Link>
         </nav>
       </div>
 
       {/* Hero */}
       <header className="relative pt-36 text-center">
         <div className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" aria-hidden />
-        <div className="absolute left-1/2 top-[420px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#3b6fd826,#0f7a6c22_45%,#e8962e1f_75%,transparent)] blur-2xl" aria-hidden />
+        <div className="absolute left-1/2 top-[420px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#413f9f33,#faf2da80_50%,transparent)] blur-2xl" aria-hidden />
 
         <div className="relative mx-auto max-w-4xl px-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm text-ink-soft">
@@ -38,10 +38,10 @@ export default function Landing() {
             Warmth where it’s needed. Answers when it matters.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-            B-ICT warms the body zone by zone and sends skin temperature, heart rate and alerts to your care team every two seconds.
+            bict warms the body zone by zone and sends skin temperature, heart rate and alerts to your care team every two seconds.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white hover:bg-teal-deep">
+            <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-medium text-white hover:bg-brand-deep">
               Open the live demo <ArrowUpRight size={18} />
             </Link>
             <a href="#features" className="rounded-full border border-line bg-white px-6 py-3.5 font-medium hover:border-ink">See what it does</a>
@@ -79,7 +79,7 @@ export default function Landing() {
 
       {/* Stats strip */}
       <section className="relative z-10 -mt-14 px-6">
-        <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-[0_30px_60px_-30px_rgba(18,48,47,.25)] md:grid-cols-4">
+        <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-[0_30px_60px_-30px_rgba(35,30,69,.25)] md:grid-cols-4">
           {[["5", "body zones measured and warmed"], ["2 s", "between readings"], ["24 h", "of history for every zone"], ["0", "apps to install"]].map(([v, l]) => (
             <div key={l} className="bg-white px-6 py-7">
               <dt className="sr-only">{l}</dt>
@@ -116,7 +116,7 @@ export default function Landing() {
           </article>
 
           {/* Heart rate: dark */}
-          <article className="relative overflow-hidden rounded-[28px] bg-ink p-8 text-white md:col-span-3">
+          <article className="relative overflow-hidden rounded-[28px] bg-night p-8 text-white md:col-span-3">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="font-display text-2xl font-semibold">Heart rate you can trust</h3>
@@ -153,10 +153,10 @@ export default function Landing() {
           </article>
 
           {/* Any device */}
-          <article className="relative overflow-hidden rounded-[28px] bg-teal p-8 text-white md:col-span-3">
-            <div className="flex gap-3"><Smartphone /><Laptop /></div>
+          <article className="relative overflow-hidden rounded-[28px] bg-cream p-8 md:col-span-3">
+            <div className="flex gap-3 text-brand"><Smartphone /><Laptop /></div>
             <h3 className="mt-4 font-display text-2xl font-semibold">Phone, tablet or computer</h3>
-            <p className="mt-2 max-w-sm text-white/75">It runs in the browser. Staff sign in and follow the garment from whatever is at hand.</p>
+            <p className="mt-2 max-w-sm text-ink-soft">It runs in the browser. Staff sign in and follow the garment from whatever is at hand.</p>
           </article>
 
           {/* History */}
@@ -175,8 +175,8 @@ export default function Landing() {
 
       {/* How it works: dark */}
       <section id="how" className="scroll-mt-24 px-4">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[40px] bg-ink px-8 py-20 text-white sm:px-14">
-          <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,#0f7a6c55,transparent)]" aria-hidden />
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[40px] bg-brand px-8 py-20 text-white sm:px-14">
+          <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,#faf2da30,transparent)]" aria-hidden />
           <div className="relative grid items-center gap-16 lg:grid-cols-[1fr_auto]">
             <div>
               <h2 className="max-w-lg font-display text-4xl font-semibold leading-tight sm:text-5xl">From the skin to your screen in two seconds.</h2>
@@ -202,11 +202,11 @@ export default function Landing() {
       {/* Safety */}
       <section id="safety" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
         <div className="flex flex-col gap-6 rounded-[28px] border border-line p-8 sm:flex-row sm:items-center sm:p-10">
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal/10 text-teal"><ShieldCheck size={28} /></span>
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-brand/10 text-brand"><ShieldCheck size={28} /></span>
           <div>
             <h2 className="font-display text-2xl font-semibold">A prototype, not yet a medical device</h2>
             <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">
-              The dashboard runs on simulated data for now. Temperature and heart-rate limits are placeholders that health professionals must define and validate before B-ICT is used with anyone.
+              The dashboard runs on simulated data for now. Temperature and heart-rate limits are placeholders that health professionals must define and validate before bict is used with anyone.
             </p>
           </div>
         </div>
@@ -219,7 +219,7 @@ export default function Landing() {
           <div className="relative">
             <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold leading-tight sm:text-5xl">See it live in under a minute.</h2>
             <p className="mt-4 text-ink-soft">Sign in with the demo account: staff@bict.local, password bict1234.</p>
-            <Link href="/login" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-medium text-white hover:bg-teal-deep">
+            <Link href="/login" className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 font-medium text-white hover:bg-brand-deep">
               Open the live demo <ArrowUpRight size={18} />
             </Link>
             <div className="mx-auto mt-14 h-[300px] w-fit overflow-hidden">
@@ -231,7 +231,7 @@ export default function Landing() {
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10 text-sm text-ink-soft">
         <Brand />
-        <p>© {new Date().getFullYear()} Sensia Labs. B-ICT heated monitoring garment.</p>
+        <p>© {new Date().getFullYear()} Sensia Labs. bict heated monitoring garment.</p>
       </footer>
     </div>
   );

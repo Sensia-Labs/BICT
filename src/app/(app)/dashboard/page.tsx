@@ -52,7 +52,7 @@ export default function LivePage() {
         <Panel title="Heart rate, last 3 minutes">
           <HeartChart data={data.series} />
         </Panel>
-        <Panel title="Open alerts" action={<Link href="/alerts" className="text-sm font-medium text-teal hover:underline">View all</Link>}>
+        <Panel title="Open alerts" action={<Link href="/alerts" className="text-sm font-medium text-brand hover:underline">View all</Link>}>
           {data.openAlerts.length === 0 ? (
             <p className="text-sm text-ink-soft">Nothing needs attention right now.</p>
           ) : (

@@ -10,7 +10,7 @@ async function UserBlock() {
   const initials = user.name.split(" ").map((p) => p[0]).join("").slice(0, 2);
   return (
     <div className="flex items-center gap-3">
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal text-sm font-semibold text-white">{initials}</span>
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">{initials}</span>
       <div className="hidden min-w-0 flex-1 lg:block">
         <p className="truncate text-sm font-medium">{user.name}</p>
         <p className="truncate text-xs text-ink-soft">{user.email}</p>

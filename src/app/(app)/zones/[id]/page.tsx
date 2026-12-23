@@ -16,7 +16,7 @@ export default function ZonePage({ params }: { params: Promise<{ id: string }> }
   const z = data?.snapshot?.zones.find((x) => x.id === id);
 
   if (!data) return <PageHeader title="Zone" description="Connecting to the garment…" />;
-  if (!z) return <PageHeader title="Zone not found" description="This garment has zones Z1 to Z5."><Link href="/dashboard" className="text-teal underline">Back to Live</Link></PageHeader>;
+  if (!z) return <PageHeader title="Zone not found" description="This garment has zones Z1 to Z5."><Link href="/dashboard" className="text-brand underline">Back to Live</Link></PageHeader>;
 
   const tone = zoneTone(z);
   return (

@@ -1,6 +1,6 @@
-# B-ICT Monitor
+# bict Monitor
 
-Web dashboard for the B-ICT heated garment. It shows live skin temperature for five body zones, heart rate, battery, connection and GPS, and it raises alerts that staff can acknowledge.
+Web dashboard for the bict heated garment. It shows live skin temperature for five body zones, heart rate, battery, connection and GPS, and it raises alerts that staff can acknowledge.
 
 > **Safety:** the data is simulated and the alert thresholds in `src/lib/thresholds.ts` are placeholders. Health professionals must validate them before any real use.
 

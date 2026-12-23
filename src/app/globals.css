@@ -2,12 +2,18 @@
 
 @theme inline {
   --font-sans: var(--font-plex);
-  --font-display: var(--font-bricolage);
+  --font-display: var(--font-nunito);
 
-  --color-paper: #f4f7f6;
-  --color-ink: #12302f;
-  --color-ink-soft: #4a6462;
-  --color-line: #dce5e3;
+  /* Brand (from the bict logo) */
+  --color-brand: #413f9f;
+  --color-brand-deep: #33318a;
+  --color-cream: #faf2da;
+  --color-night: #231e45;
+
+  --color-paper: #f7f5ee;
+  --color-ink: #231e45;
+  --color-ink-soft: #5e5a7d;
+  --color-line: #e7e4ee;
   --color-teal: #0f7a6c;
   --color-teal-deep: #0b5c52;
   --color-cold: #3b6fd8;
@@ -21,14 +27,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+.font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
 .tnum { font-variant-numeric: tabular-nums; }
 
 /* The thermal scale: the product's signature, used sparingly. */
 /* Stops match the 34–39 °C scale: cold below 35.5 (30%), in range to 37.5 (70%). */
 .thermal { background: linear-gradient(90deg, #3b6fd8 0%, #3b6fd8 20%, #0f7a6c 36%, #0f7a6c 64%, #e8962e 78%, #d63b2f 100%); }
 
-:focus-visible { outline: 2px solid var(--color-teal); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
 
 @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .live-dot { animation: pulse-dot 2s ease-in-out infinite; }
@@ -45,4 +51,7 @@ body {
 .float-late { animation: float-y 6s ease-in-out 3s infinite; }
 @media (prefers-reduced-motion: reduce) { .float, .float-late { animation: none; } }
 
-.dot-grid { background-image: radial-gradient(#12302f14 1px, transparent 1px); background-size: 22px 22px; }
+.dot-grid { background-image: radial-gradient(#231e4514 1px, transparent 1px); background-size: 22px 22px; }
+
+/* Nunito headings read light at 600; match the chunkier bict wordmark. */
+.font-display.font-semibold { font-weight: 800; }

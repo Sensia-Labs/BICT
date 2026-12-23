@@ -29,7 +29,7 @@ export function Phone({
       <span className="absolute -right-[3px] top-[28%] h-[13%] w-[4px] rounded-r-sm" style={{ background: btn }} aria-hidden />
 
       {/* Metal frame */}
-      <div className="absolute inset-0 rounded-[17%/8.2%] p-[3.2px] shadow-[0_60px_90px_-30px_rgba(10,30,28,.55),0_25px_40px_-20px_rgba(10,30,28,.35)]" style={{ background: frame }}>
+      <div className="absolute inset-0 rounded-[17%/8.2%] p-[3.2px] shadow-[0_60px_90px_-30px_rgba(25,22,60,.55),0_25px_40px_-20px_rgba(25,22,60,.35)]" style={{ background: frame }}>
         {/* Black bezel */}
         <div className="relative h-full w-full rounded-[16%/7.8%] bg-black p-[3.5%] shadow-[inset_0_0_0_1px_rgba(255,255,255,.08)]">
           {/* Screen */}
@@ -73,7 +73,7 @@ function TabBar({ active }: { active: string }) {
     <div className="relative shrink-0 border-t border-line bg-white/95 px-[6%] pb-[7%] pt-2">
       <div className="flex justify-between">
         {tabs.map(({ k, l, I }) => (
-          <span key={k} className={`flex flex-col items-center gap-0.5 text-[9px] font-medium ${k === active ? "text-teal" : "text-ink-soft/70"}`}>
+          <span key={k} className={`flex flex-col items-center gap-0.5 text-[9px] font-medium ${k === active ? "text-brand" : "text-ink-soft/70"}`}>
             <I size={16} strokeWidth={k === active ? 2.4 : 1.8} />{l}
           </span>
         ))}
@@ -86,7 +86,7 @@ function TabBar({ active }: { active: string }) {
 /** Small floating glass card placed around the hero phone. */
 export function Chip({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   return (
-    <div className={`absolute z-20 rounded-2xl border border-white/70 bg-white/85 p-3 text-left text-ink shadow-[0_20px_40px_-16px_rgba(18,48,47,.35)] backdrop-blur-md ${className}`} style={style}>
+    <div className={`absolute z-20 rounded-2xl border border-white/70 bg-white/85 p-3 text-left text-ink shadow-[0_20px_40px_-16px_rgba(35,30,69,.35)] backdrop-blur-md ${className}`} style={style}>
       {children}
     </div>
   );

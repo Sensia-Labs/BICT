@@ -11,15 +11,15 @@ export default function LoginPage() {
         <Brand />
         <div className="mx-auto w-full max-w-sm py-12">
           <h1 className="font-display text-3xl font-semibold">Sign in</h1>
-          <p className="mt-2 text-ink-soft">For care staff monitoring a B-ICT garment.</p>
+          <p className="mt-2 text-ink-soft">For care staff monitoring a bict garment.</p>
           <LoginForm />
           <p className="mt-6 rounded-lg border border-line bg-white px-4 py-3 text-sm text-ink-soft">
             Demo account: <span className="font-medium text-ink">staff@bict.local</span> with password <span className="font-medium text-ink">bict1234</span>
           </p>
         </div>
-        <Link href="/" className="text-sm text-ink-soft hover:text-ink">Back to the B-ICT website</Link>
+        <Link href="/" className="text-sm text-ink-soft hover:text-ink">Back to the bict website</Link>
       </div>
-      <div className="relative hidden overflow-hidden bg-ink lg:block">
+      <div className="relative hidden overflow-hidden bg-brand lg:block">
         <div className="thermal absolute inset-x-0 bottom-0 h-2" />
         <div className="flex h-full flex-col justify-between gap-10 p-12 text-white">
           <Phone className="mx-auto mt-6" style={{ transform: "rotate(3deg)" }}><LiveScreen /></Phone>

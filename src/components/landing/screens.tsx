@@ -70,7 +70,7 @@ export function AlertsScreen() {
   return (
     <div className="px-4 pb-4">
       <p className="font-display text-lg font-semibold">Alerts</p>
-      <div className="mt-3 rounded-2xl bg-ink p-4 text-white">
+      <div className="mt-3 rounded-2xl bg-brand p-4 text-white">
         <p className="flex items-center gap-1.5 text-[11px] text-white/70"><Bell size={12} />New alert</p>
         <p className="mt-1 font-medium leading-snug">Z4 Lower limbs is too cold</p>
         <p className="mt-1 text-[11px] text-white/70">35.2 °C. The garment is heating this zone.</p>

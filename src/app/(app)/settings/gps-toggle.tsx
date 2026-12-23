@@ -14,7 +14,7 @@ export function GpsToggle({ enabled }: { enabled: boolean }) {
       </span>
       <button role="switch" aria-checked={on}
         onClick={() => start(async () => { setOn(!on); await setGpsEnabled(!on); })}
-        className={`relative h-6 w-11 rounded-full transition ${on ? "bg-teal" : "bg-line"}`}>
+        className={`relative h-6 w-11 rounded-full transition ${on ? "bg-brand" : "bg-line"}`}>
         <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${on ? "left-5" : "left-0.5"}`} />
       </button>
     </label>
