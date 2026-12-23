@@ -11,6 +11,8 @@ export const ZONE_NAMES: Record<ZoneId, string> = {
   Z5: "Other zone",
 };
 
+const TARGET: Record<ZoneId, number> = { Z1: 36.7, Z2: 36.6, Z3: 36.2, Z4: 36.0, Z5: 36.4 };
+
 const jitter = (v: number, a: number) => v + (Math.random() * 2 - 1) * a;
 const round1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -19,6 +21,7 @@ class Simulator {
   private tick = 0;
   private temps: Record<ZoneId, number> = { Z1: 36.6, Z2: 36.5, Z3: 36.1, Z4: 35.9, Z5: 36.2 };
   private battery = 87;
+  private charging = false;
   private lat = 6.1319;
   private lon = 1.2228;
 
@@ -29,7 +32,11 @@ class Simulator {
 
     const zones: Zone[] = (Object.keys(ZONE_NAMES) as ZoneId[]).map((id) => {
       const disconnected = id === "Z4" && this.tick % 40 >= 30;
-      this.temps[id] = Math.min(38, Math.max(34.5, jitter(this.temps[id], 0.08)));
+      // Mean-reverting walk around a healthy value, with a slow cold dip on Z3
+      // now and then so cold alerts and heating are visible.
+      const dip = id === "Z3" && this.tick % 180 > 120 ? -1.4 : 0;
+      const target = TARGET[id] + dip;
+      this.temps[id] = Math.min(38.2, Math.max(34.2, jitter(this.temps[id] + (target - this.temps[id]) * 0.08, 0.06)));
       const t = this.temps[id];
       return {
         id,
@@ -40,7 +47,9 @@ class Simulator {
       };
     });
     const poor = this.tick % 25 >= 21;
-    this.battery = Math.max(5, this.battery - 0.05);
+    // Drain to 15 %, then "charge" back to full.
+    this.charging = this.charging ? this.battery < 98 : this.battery <= 15;
+    this.battery = Math.min(100, Math.max(5, this.battery + (this.charging ? 0.8 : -0.03)));
     this.lat += 0.0003;
     this.lon += 0.0002;
 
