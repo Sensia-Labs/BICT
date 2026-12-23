@@ -2,104 +2,97 @@
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { BODY_HEIGHT, buildBodyGeometry, ZONE_ORDER, zoneAt } from "./body-geometry";
 import * as THREE from "three";
 import type { Zone, ZoneId } from "@/lib/types";
 import { toneFill, zoneTone } from "@/lib/status";
 
 /*
- * Holographic body scan in the spirit of a HUD: each garment zone is drawn as a
- * glowing translucent shell with a wireframe over it, coloured by its skin
- * temperature. A scan band sweeps the body and rings turn under the feet.
- * The torso is split into a front half (Z1) and a back half (Z2).
+ * Holographic body scan in the spirit of a HUD: one continuous 3D body drawn
+ * as an x-ray, each garment zone tinted by its skin temperature. A scan band
+ * sweeps the body and rings turn under the feet. The trunk is split into a
+ * front (Z1) and a back (Z2).
  */
 
 const Y_OFFSET = -0.85;
 
-const TORSO_PROFILE = [
-  [0.001, 0.86], [0.15, 0.87], [0.175, 0.93], [0.165, 1.0], [0.14, 1.07], [0.15, 1.16],
-  [0.175, 1.26], [0.19, 1.36], [0.17, 1.42], [0.06, 1.47], [0.001, 1.475],
-].map(([r, y]) => new THREE.Vector2(r, y));
+const VERT = /* glsl */ `
+  attribute vec3 aColor; attribute float aLevel; attribute float aPulse;
+  varying vec3 vN; varying vec3 vView; varying vec3 vColor; varying float vLevel; varying float vPulse; varying float vY;
+  void main() {
+    vec4 wp = modelMatrix * vec4(position, 1.0);
+    vN = normalize(mat3(modelMatrix) * normal);
+    vView = normalize(cameraPosition - wp.xyz);
+    vColor = aColor; vLevel = aLevel; vPulse = aPulse; vY = position.y;
+    gl_Position = projectionMatrix * viewMatrix * wp;
+  }`;
 
-type Piece = { zone: ZoneId; geo: THREE.BufferGeometry; pos?: [number, number, number]; rot?: [number, number, number]; scale?: [number, number, number] };
-
-function torsoHalf(front: boolean) {
-  const g = new THREE.LatheGeometry(TORSO_PROFILE, 28, front ? -Math.PI / 2 : Math.PI / 2, Math.PI);
-  g.scale(1, 1, 0.62);
-  return g;
-}
-
-/** All body pieces, built once. Low segment counts keep the wireframe readable. */
-function usePieces(): Piece[] {
-  return useMemo(() => {
-    const cap = (r: number, len: number) => new THREE.CapsuleGeometry(r, len, 4, 12);
-    const p: Piece[] = [
-      { zone: "Z5", geo: new THREE.SphereGeometry(0.105, 18, 14), pos: [0, 1.62, 0] },
-      { zone: "Z5", geo: new THREE.CylinderGeometry(0.045, 0.055, 0.08, 12), pos: [0, 1.5, 0] },
-      { zone: "Z1", geo: torsoHalf(true) },
-      { zone: "Z2", geo: torsoHalf(false) },
-    ];
-    for (const s of [-1, 1]) {
-      p.push({ zone: "Z3", geo: cap(0.048, 0.24), pos: [0.24 * s, 1.22, 0], rot: [0, 0, 0.18 * s] });
-      p.push({ zone: "Z3", geo: cap(0.04, 0.22), pos: [0.29 * s, 0.94, 0.02], rot: [0.1, 0, 0.08 * s] });
-      p.push({ zone: "Z3", geo: new THREE.SphereGeometry(0.042, 10, 8), pos: [0.31 * s, 0.77, 0.04] });
-      p.push({ zone: "Z4", geo: cap(0.07, 0.3), pos: [0.09 * s, 0.66, 0], rot: [0, 0, -0.03 * s] });
-      p.push({ zone: "Z4", geo: cap(0.052, 0.3), pos: [0.1 * s, 0.28, 0] });
-      p.push({ zone: "Z4", geo: new THREE.SphereGeometry(0.05, 10, 8), pos: [0.1 * s, 0.04, 0.05], scale: [1, 0.6, 1.8] });
-    }
-    return p;
-  }, []);
-}
-
-/** Two materials per zone: a soft additive shell and a brighter wireframe. */
-function useHoloMaterials(zones: Zone[], active: ZoneId | null) {
-  return useMemo(() => {
-    const out = {} as Record<ZoneId, { shell: THREE.MeshBasicMaterial; wire: THREE.MeshBasicMaterial }>;
-    for (const z of zones) {
-      const c = new THREE.Color(toneFill[zoneTone(z)]);
-      const on = active === z.id, dim = active !== null && !on;
-      out[z.id] = {
-        shell: new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: on ? 0.42 : dim ? 0.05 : 0.2, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }),
-        wire: new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: on ? 0.95 : dim ? 0.12 : 0.55, blending: THREE.AdditiveBlending, depthWrite: false }),
-      };
-    }
-    return out;
-  }, [zones, active]);
-}
+// X-ray hologram: bright rims, faint fill, fine contour lines, a scan band, and a pulse on out-of-range zones.
+const FRAG = /* glsl */ `
+  uniform float uTime; uniform float uScan;
+  varying vec3 vN; varying vec3 vView; varying vec3 vColor; varying float vLevel; varying float vPulse; varying float vY;
+  void main() {
+    float f = 1.0 - abs(dot(normalize(vN), normalize(vView)));
+    float rim = pow(f, 2.2);
+    float lines = smoothstep(0.9, 1.0, abs(sin(vY * 150.0))) * 0.18;
+    float scan = exp(-pow((vY - uScan) * 16.0, 2.0));
+    float pulse = vPulse * (0.5 + 0.5 * sin(uTime * 4.0));
+    vec3 col = mix(vec3(0.36, 0.74, 1.0), vColor, 0.72);
+    float a = (0.1 + rim * 1.45 + lines) * vLevel + scan * 0.45 + pulse * 0.4 * (0.3 + rim);
+    gl_FragColor = vec4(col * a, clamp(a, 0.0, 1.0));
+  }`;
 
 function Body({ zones, active, onHover, onSelect }: { zones: Zone[]; active: ZoneId | null; onHover: (id: ZoneId | null) => void; onSelect?: (id: ZoneId) => void }) {
-  const pieces = usePieces();
-  const mats = useHoloMaterials(zones, active);
-  const ev = (id: ZoneId) => ({
-    onPointerOver: (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); onHover(id); document.body.style.cursor = "pointer"; },
-    onPointerOut: () => { onHover(null); document.body.style.cursor = ""; },
-    onClick: (e: ThreeEvent<MouseEvent>) => { e.stopPropagation(); onSelect?.(id); },
+  const geo = useMemo(() => buildBodyGeometry(), []);
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    vertexShader: VERT, fragmentShader: FRAG, uniforms: { uTime: { value: 0 }, uScan: { value: 0 } },
+        // Pure additive light, alpha included, so the body glows over the panel instead of covering it.
+    transparent: true, depthWrite: false, blending: THREE.CustomBlending,
+    blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneFactor,
+  }), []);
+  useEffect(() => () => { geo.dispose(); mat.dispose(); }, [geo, mat]);
+
+  // Recolour the vertices whenever readings or the highlighted zone change.
+  useEffect(() => {
+    const vz = geo.userData.zones as Uint8Array;
+    const col = geo.getAttribute("aColor") as THREE.BufferAttribute;
+    const lvl = geo.getAttribute("aLevel") as THREE.BufferAttribute;
+    const pul = geo.getAttribute("aPulse") as THREE.BufferAttribute;
+    const look = ZONE_ORDER.map((id) => {
+      const z = zones.find((q) => q.id === id);
+      const tone = z ? zoneTone(z) : null;
+      const on = active === id, dim = active !== null && !on;
+      return { c: new THREE.Color(tone ? toneFill[tone] : "#5fc4ff"), level: on ? 1.8 : dim ? 0.28 : 1, pulse: !dim && (tone === "cold" || tone === "hot") ? 1 : 0 };
+    });
+    for (let v = 0; v < vz.length; v++) {
+      const L = look[vz[v]];
+      col.setXYZ(v, L.c.r, L.c.g, L.c.b); lvl.setX(v, L.level); pul.setX(v, L.pulse);
+    }
+    col.needsUpdate = lvl.needsUpdate = pul.needsUpdate = true;
+  }, [geo, zones, active]);
+
+  const mesh = useRef<THREE.Mesh>(null);
+  useFrame(({ clock }) => {
+    const m = mesh.current?.material as THREE.ShaderMaterial | undefined;
+    if (!m) return;
+    const t = clock.getElapsedTime();
+    m.uniforms.uTime.value = t;
+    m.uniforms.uScan.value = ((Math.sin(t * 0.6) + 1) / 2) * BODY_HEIGHT;
   });
+
+  const last = useRef<ZoneId | null>(null);
+  const zoneOf = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
+    const p = e.object.worldToLocal(e.point.clone());
+    return zoneAt(p.x, p.y, p.z);
+  };
   return (
     <group position={[0, Y_OFFSET, 0]}>
-      {pieces.map((p, i) => mats[p.zone] && (
-        <group key={i} position={p.pos} rotation={p.rot} scale={p.scale}>
-          <mesh geometry={p.geo} material={mats[p.zone].shell} {...ev(p.zone)} />
-          <mesh geometry={p.geo} material={mats[p.zone].wire} raycast={() => null} />
-        </group>
-      ))}
+      <mesh ref={mesh} geometry={geo} material={mat}
+        onPointerMove={(e) => { e.stopPropagation(); const id = zoneOf(e); if (id !== last.current) { last.current = id; onHover(id); } document.body.style.cursor = "pointer"; }}
+        onPointerOut={() => { last.current = null; onHover(null); document.body.style.cursor = ""; }}
+        onClick={(e) => { e.stopPropagation(); onSelect?.(zoneOf(e)); }} />
     </group>
-  );
-}
-
-/** Horizontal scan band sweeping from the feet to the head and back. */
-function ScanLine() {
-  const ref = useRef<THREE.Mesh>(null);
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const t = (Math.sin(clock.getElapsedTime() * 0.7) + 1) / 2;
-    ref.current.position.y = Y_OFFSET + 0.02 + t * 1.72;
-  });
-  return (
-    <mesh ref={ref} rotation={[-Math.PI / 2, 0, 0]}>
-      <circleGeometry args={[0.42, 48]} />
-      <meshBasicMaterial color="#7fd8ff" transparent opacity={0.12} blending={THREE.AdditiveBlending} depthWrite={false} side={THREE.DoubleSide} />
-    </mesh>
   );
 }
 
@@ -127,8 +120,8 @@ function BaseRings() {
 
 // Label anchors in world space (body offset applied), and the side of the screen each callout goes to.
 const ANCHORS: Record<ZoneId, [number, number, number]> = {
-  Z5: [0.1, 1.68 + Y_OFFSET, 0], Z1: [0, 1.2 + Y_OFFSET, 0.13], Z2: [0, 1.2 + Y_OFFSET, -0.13],
-  Z3: [-0.3, 1.0 + Y_OFFSET, 0], Z4: [0.1, 0.45 + Y_OFFSET, 0],
+  Z5: [0.07, 1.68 + Y_OFFSET, 0], Z1: [0, 1.2 + Y_OFFSET, 0.1], Z2: [0, 1.2 + Y_OFFSET, -0.1],
+  Z3: [-0.275, 0.93 + Y_OFFSET, 0.01], Z4: [0.1, 0.42 + Y_OFFSET, 0.04],
 };
 const SIDE: Record<ZoneId, "left" | "right"> = { Z5: "right", Z1: "right", Z2: "left", Z3: "left", Z4: "right" };
 
@@ -148,7 +141,8 @@ function CalloutTracker({ getEl }: { getEl: (id: ZoneId) => CalloutEls }) {
       const facing = id === "Z1" ? toCam.z > -0.15 : id === "Z2" ? toCam.z < 0.15 : true;
       v.project(camera);
       const x = ((v.x + 1) / 2) * size.width, y = ((1 - v.y) / 2) * size.height;
-      const left = SIDE[id] === "left";
+      // The arm label follows the arm to whichever side it is on as the body turns.
+      const left = id === "Z3" ? x < size.width / 2 : SIDE[id] === "left";
       const tx = left ? Math.min(x - 30, size.width * 0.5 - 90) : Math.max(x + 30, size.width * 0.5 + 90);
       dot.style.transform = `translate(${x - 4}px, ${y - 4}px)`;
       line.style.transform = `translate(${Math.min(x, tx)}px, ${y}px)`;
@@ -173,7 +167,6 @@ export default function BodyScene({ zones, active, onHover, onSelect, autoRotate
     <div className="relative h-full w-full overflow-hidden">
       <Canvas camera={{ position: [0, 0.05, 3.4], fov: 34 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
         <Body zones={zones} active={active} onHover={onHover} onSelect={onSelect} />
-        <ScanLine />
         <BaseRings />
         <OrbitControls enablePan={false} enableZoom={false} autoRotate={autoRotate && active === null} autoRotateSpeed={0.9}
           minPolarAngle={Math.PI / 2.6} maxPolarAngle={Math.PI / 1.9} />
