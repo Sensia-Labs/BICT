@@ -1,168 +1,238 @@
 import Link from "next/link";
-import { Bell, HeartPulse, LineChart, MapPin, ShieldCheck, Thermometer } from "lucide-react";
+import { ArrowUpRight, Bell, Check, Flame, HeartPulse, Laptop, MapPin, ShieldCheck, Smartphone } from "lucide-react";
 import { Brand } from "@/components/brand";
-import { Phone } from "@/components/landing/phone";
-import { AlertsScreen, LiveScreen, ZoneScreen } from "@/components/landing/screens";
+import { BodyMap } from "@/components/body-map";
+import { Chip, Phone } from "@/components/landing/phone";
+import { AlertsScreen, LiveScreen, SAMPLE, ZoneScreen } from "@/components/landing/screens";
+
+const beats = [142, 145, 149, 144, 141, 147, 152, 148, 144, 143, 147, 151, 146, 143, 146, 149, 145, 142, 146, 150];
+const wave = (w: number, h: number) =>
+  beats.map((b, i) => `${(i / (beats.length - 1)) * w},${h - ((b - 136) / 20) * h}`).join(" ");
 
 export default function Landing() {
   return (
-    <div className="bg-white">
-      {/* Hero */}
-      <header className="relative overflow-hidden bg-ink text-white">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-          <Brand light />
-          <div className="flex items-center gap-6 text-sm">
-            <a href="#how" className="hidden text-white/75 hover:text-white sm:inline">How it works</a>
-            <a href="#team" className="hidden text-white/75 hover:text-white sm:inline">For care teams</a>
-            <a href="#safety" className="hidden text-white/75 hover:text-white sm:inline">Safety</a>
-            <Link href="/login" className="rounded-lg bg-white px-4 py-2 font-medium text-ink hover:bg-paper">Sign in</Link>
+    <div className="overflow-x-clip bg-white">
+      {/* Floating pill navigation */}
+      <div className="fixed inset-x-0 top-4 z-50 px-4">
+        <nav className="mx-auto flex max-w-3xl items-center justify-between rounded-full border border-line bg-white/80 py-2 pl-5 pr-2 shadow-[0_10px_30px_-15px_rgba(18,48,47,.3)] backdrop-blur-md">
+          <Brand />
+          <div className="hidden items-center gap-7 text-sm text-ink-soft md:flex">
+            <a href="#features" className="hover:text-ink">Features</a>
+            <a href="#how" className="hover:text-ink">How it works</a>
+            <a href="#safety" className="hover:text-ink">Safety</a>
           </div>
+          <Link href="/login" className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-teal-deep">Sign in</Link>
         </nav>
+      </div>
 
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-0 pt-10 lg:grid-cols-[1.05fr_1fr] lg:pt-16">
-          <div className="pb-16 lg:pb-32">
-            <h1 className="font-display text-5xl font-semibold leading-[1.02] sm:text-6xl">
-              The garment that keeps the wearer warm and tells you how they are.
-            </h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/75">
-              B-ICT measures skin temperature in five zones, warms the ones that need it, and tracks heart rate.
-              Care staff see every reading live, on any phone or computer.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/login" className="rounded-lg bg-white px-5 py-3 font-medium text-ink hover:bg-paper">Open the dashboard</Link>
-              <a href="#how" className="rounded-lg px-5 py-3 font-medium text-white ring-1 ring-white/30 hover:ring-white">See how it works</a>
-            </div>
-          </div>
+      {/* Hero */}
+      <header className="relative pt-36 text-center">
+        <div className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" aria-hidden />
+        <div className="absolute left-1/2 top-[420px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#3b6fd826,#0f7a6c22_45%,#e8962e1f_75%,transparent)] blur-2xl" aria-hidden />
 
-          <div className="relative flex h-[520px] justify-center lg:h-[600px]">
-            <Phone className="phone-rise absolute left-[4%] top-16 hidden sm:block" style={{ "--r": "-6deg", animationDelay: ".15s" } as React.CSSProperties}>
-              <AlertsScreen />
-            </Phone>
-            <Phone className="phone-rise absolute right-[6%] top-0 lg:right-[2%]" style={{ "--r": "4deg" } as React.CSSProperties}>
-              <LiveScreen />
-            </Phone>
+        <div className="relative mx-auto max-w-4xl px-6">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm text-ink-soft">
+            <span className="thermal h-2 w-6 rounded-full" />Smart heated garment with live monitoring
+          </span>
+          <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.02] sm:text-7xl">
+            Warmth where it’s needed. Answers when it matters.
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
+            B-ICT warms the body zone by zone and sends skin temperature, heart rate and alerts to your care team every two seconds.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
+            <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-medium text-white hover:bg-teal-deep">
+              Open the live demo <ArrowUpRight size={18} />
+            </Link>
+            <a href="#features" className="rounded-full border border-line bg-white px-6 py-3.5 font-medium hover:border-ink">See what it does</a>
           </div>
         </div>
-        <div className="thermal h-2" aria-hidden />
+
+        {/* Phone stage */}
+        <div className="relative mx-auto mt-16 h-[560px] max-w-5xl sm:h-[620px]">
+          <div className="absolute left-1/2 top-20 hidden -translate-x-[135%] md:block">
+            <Phone size="sm" className="phone-rise" style={{ "--r": "-8deg", animationDelay: ".2s" } as React.CSSProperties}><AlertsScreen /></Phone>
+          </div>
+          <div className="absolute left-1/2 top-20 hidden translate-x-[35%] md:block">
+            <Phone size="sm" className="phone-rise" style={{ "--r": "8deg", animationDelay: ".3s" } as React.CSSProperties}><ZoneScreen /></Phone>
+          </div>
+          <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2">
+            <Phone className="phone-rise"><LiveScreen /></Phone>
+          </div>
+
+          <Chip className="float left-[2%] top-10 hidden w-48 lg:block">
+            <p className="flex items-center gap-1.5 text-xs text-ink-soft"><HeartPulse size={14} className="text-hot" />Heart rate</p>
+            <p className="font-display text-2xl font-semibold tnum">146 <span className="text-xs font-normal text-ink-soft">bpm</span></p>
+            <svg viewBox="0 0 160 28" className="mt-1 h-7 w-full" aria-hidden><polyline points={wave(160, 28)} fill="none" stroke="#d63b2f" strokeWidth="2" strokeLinejoin="round" /></svg>
+          </Chip>
+          <Chip className="float-late right-[2%] top-24 hidden w-52 lg:block">
+            <p className="flex items-center gap-1.5 text-xs text-ink-soft"><Flame size={14} className="text-warm" />Z4 Lower limbs</p>
+            <p className="mt-1 text-sm font-medium">Heating until 35.5 °C</p>
+            <div className="thermal relative mt-2 h-1.5 rounded-full"><span className="absolute -top-1 left-[24%] h-3.5 w-1 rounded-full bg-ink ring-2 ring-white" /></div>
+          </Chip>
+          <Chip className="float right-[8%] bottom-28 hidden lg:flex lg:items-center lg:gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-white"><Check size={16} /></span>
+            <span><span className="block text-sm font-medium">Alert acknowledged</span><span className="text-xs text-ink-soft">by Demo Staff, just now</span></span>
+          </Chip>
+        </div>
       </header>
 
-      {/* Thermal scale */}
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-end">
-          <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">One colour scale for the whole body.</h2>
-          <p className="max-w-xl text-lg leading-relaxed text-ink-soft">
-            Each zone is coloured by its skin temperature, so the team can read the body map at a glance.
-            Blue means a zone is too cold, teal means it is in range, and red means it is too warm.
-          </p>
+      {/* Stats strip */}
+      <section className="relative z-10 -mt-24 px-6">
+        <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-[0_30px_60px_-30px_rgba(18,48,47,.25)] md:grid-cols-4">
+          {[["5", "body zones measured and warmed"], ["2 s", "between readings"], ["24 h", "of history for every zone"], ["0", "apps to install"]].map(([v, l]) => (
+            <div key={l} className="bg-white px-6 py-7">
+              <dt className="sr-only">{l}</dt>
+              <dd className="font-display text-4xl font-semibold tnum">{v}</dd>
+              <dd className="mt-1 text-sm text-ink-soft">{l}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Bento features */}
+      <section id="features" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-28">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-4xl font-semibold leading-tight sm:text-5xl">Everything the team needs, on one screen.</h2>
+          <p className="mt-4 text-lg text-ink-soft">Read the whole body at a glance, then go as deep as you need.</p>
         </div>
-        <div className="mt-12">
-          <div className="thermal h-4 rounded-full" />
-          <div className="relative mt-3 h-5 text-sm text-ink-soft tnum">
-            {[34, 35.5, 36.5, 37.5, 39].map((t) => {
-              const pos = ((t - 34) / 5) * 100;
-              return (
-                <span key={t} className="absolute whitespace-nowrap"
-                  style={{ left: `${pos}%`, transform: pos === 0 ? "none" : pos === 100 ? "translateX(-100%)" : "translateX(-50%)" }}>
-                  {t} °C
-                </span>
-              );
-            })}
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <Band c="bg-cold" t="Too cold" d="The garment starts heating that zone and raises an alert." />
-            <Band c="bg-teal" t="In range" d="No action needed. The heater rests." />
-            <Band c="bg-hot" t="Too warm" d="Heating stops and the team is alerted." />
-          </div>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-6">
+          {/* Body map: large */}
+          <article className="relative overflow-hidden rounded-[28px] bg-paper p-8 md:col-span-3 md:row-span-2">
+            <h3 className="font-display text-2xl font-semibold">A body map in colour</h3>
+            <p className="mt-2 max-w-sm text-ink-soft">Each zone takes the colour of its skin temperature: blue too cold, teal in range, red too warm.</p>
+            <div className="mt-8 flex items-end justify-between gap-6">
+              <BodyMap zones={SAMPLE} linked={false} className="h-72 w-auto" />
+              <ul className="hidden space-y-3 pb-2 text-sm sm:block">
+                {SAMPLE.map((z) => (
+                  <li key={z.id} className="flex items-center justify-between gap-6 rounded-xl bg-white px-3 py-2">
+                    <span className="text-ink-soft">{z.name}</span>
+                    <span className={`font-semibold tnum ${z.skinTempC! < 35.5 ? "text-cold" : "text-teal"}`}>{z.skinTempC!.toFixed(1)}°</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+
+          {/* Heart rate: dark */}
+          <article className="relative overflow-hidden rounded-[28px] bg-ink p-8 text-white md:col-span-3">
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="font-display text-2xl font-semibold">Heart rate you can trust</h3>
+                <p className="mt-2 max-w-xs text-white/65">Shown only when the signal is strong enough to read.</p>
+              </div>
+              <span className="rounded-full bg-white/10 px-3 py-1 text-sm">Good signal</span>
+            </div>
+            <div className="mt-6 flex items-end gap-6">
+              <p className="font-display text-6xl font-semibold tnum">146<span className="ml-1 text-lg font-normal text-white/60">bpm</span></p>
+              <svg viewBox="0 0 300 70" className="h-20 flex-1" aria-hidden>
+                <defs><linearGradient id="hr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d63b2f" stopOpacity=".45" /><stop offset="1" stopColor="#d63b2f" stopOpacity="0" /></linearGradient></defs>
+                <polygon points={`0,70 ${wave(300, 60)} 300,70`} fill="url(#hr)" />
+                <polyline points={wave(300, 60)} fill="none" stroke="#ff6b5e" strokeWidth="2.5" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </article>
+
+          {/* Alerts */}
+          <article className="relative overflow-hidden rounded-[28px] border border-line p-8 md:col-span-2">
+            <Bell className="text-hot" />
+            <h3 className="mt-4 font-display text-xl font-semibold">Alerts with an owner</h3>
+            <p className="mt-2 text-sm text-ink-soft">Acknowledge an alert and the whole team sees who is on it.</p>
+            <div className="mt-6 space-y-2">
+              <div className="rounded-xl bg-hot/10 px-3 py-2 text-sm"><span className="font-semibold text-hot">Urgent</span> Z4 is too cold</div>
+              <div className="rounded-xl bg-paper px-3 py-2 text-sm text-ink-soft">Acknowledged by Demo Staff</div>
+            </div>
+          </article>
+
+          {/* GPS */}
+          <article className="relative overflow-hidden rounded-[28px] border border-line p-8 md:col-span-1">
+            <MapPin className="text-cold" />
+            <h3 className="mt-4 font-display text-xl font-semibold">Position</h3>
+            <p className="mt-2 text-sm text-ink-soft">GPS location, and you can turn it off.</p>
+          </article>
+
+          {/* Any device */}
+          <article className="relative overflow-hidden rounded-[28px] bg-teal p-8 text-white md:col-span-3">
+            <div className="flex gap-3"><Smartphone /><Laptop /></div>
+            <h3 className="mt-4 font-display text-2xl font-semibold">Phone, tablet or computer</h3>
+            <p className="mt-2 max-w-sm text-white/75">It runs in the browser. Staff sign in and follow the garment from whatever is at hand.</p>
+          </article>
+
+          {/* History */}
+          <article className="relative overflow-hidden rounded-[28px] border border-line p-8 md:col-span-3">
+            <h3 className="font-display text-2xl font-semibold">24 hours of history</h3>
+            <p className="mt-2 text-ink-soft">Look back over 15 minutes, an hour, six hours or a whole day.</p>
+            <svg viewBox="0 0 400 110" className="mt-6 h-28 w-full" aria-hidden>
+              <line x1="0" x2="400" y1="78" y2="78" stroke="#a9c0ef" strokeDasharray="5 5" />
+              <line x1="0" x2="400" y1="18" y2="18" stroke="#f0b3ad" strokeDasharray="5 5" />
+              <polyline points="0,50 40,48 80,55 120,62 160,72 200,84 240,80 280,66 320,55 360,50 400,48" fill="none" stroke="#3b6fd8" strokeWidth="3" strokeLinejoin="round" />
+              <polyline points="0,40 40,42 80,38 120,36 160,40 200,38 240,35 280,37 320,40 360,38 400,36" fill="none" stroke="#0f7a6c" strokeWidth="3" strokeLinejoin="round" />
+            </svg>
+          </article>
         </div>
       </section>
 
-      {/* How it works: a real sequence */}
-      <section id="how" className="bg-paper">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className="font-display text-3xl font-semibold sm:text-4xl">How it works</h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3">
-            <Step n={1} t="Put the garment on" d="Sensors in five zones rest against the skin: front and back of the trunk, arms, legs, and one more zone." />
-            <Step n={2} t="It measures and warms" d="Every two seconds the module reads each zone and heart rate, and switches each zone's heater on or off." />
-            <Step n={3} t="The team follows live" d="Readings reach the dashboard straight away. When a value crosses a limit, an alert appears for the team to acknowledge." />
-          </ol>
-        </div>
-      </section>
-
-      {/* For care teams */}
-      <section id="team" className="mx-auto grid max-w-6xl items-center gap-16 px-6 py-24 lg:grid-cols-2">
-        <div className="flex justify-center">
-          <Phone style={{ transform: "rotate(-2deg)" }}><ZoneScreen /></Phone>
-        </div>
-        <div>
-          <h2 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">Built for the people on shift.</h2>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
-            Staff sign in from a phone, tablet or computer. Nothing to install.
-          </p>
-          <ul className="mt-10 space-y-6">
-            <Feature icon={<Thermometer size={18} />} t="Every zone, every two seconds" d="Skin temperature, heater state and sensor contact for each zone." />
-            <Feature icon={<HeartPulse size={18} />} t="Heart rate with signal quality" d="Readings are only shown when the signal is good enough to trust." />
-            <Feature icon={<Bell size={18} />} t="Alerts the team can acknowledge" d="Everyone sees who is handling an alert, and when it cleared." />
-            <Feature icon={<LineChart size={18} />} t="24 hours of history" d="Look back over 15 minutes, an hour, 6 hours or a full day." />
-            <Feature icon={<MapPin size={18} />} t="Position when you need it" d="GPS location of the module, which you can turn off in settings." />
-          </ul>
+      {/* How it works: dark */}
+      <section id="how" className="scroll-mt-24 px-4">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[40px] bg-ink px-8 py-20 text-white sm:px-14">
+          <div className="absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-[radial-gradient(closest-side,#0f7a6c55,transparent)]" aria-hidden />
+          <div className="relative grid items-center gap-16 lg:grid-cols-[1fr_auto]">
+            <div>
+              <h2 className="max-w-lg font-display text-4xl font-semibold leading-tight sm:text-5xl">From the skin to your screen in two seconds.</h2>
+              <ol className="mt-12 space-y-8">
+                {[
+                  ["Put the garment on", "Sensors in five zones rest against the skin: front and back of the trunk, the arms, the legs, and one more zone."],
+                  ["It measures and warms", "The module reads every zone and the heart rate, then switches each zone’s heater on or off."],
+                  ["The team follows live", "Readings reach the dashboard straight away. A reading outside the limits raises an alert."],
+                ].map(([t, d], i) => (
+                  <li key={t} className="flex gap-5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 font-display font-semibold tnum">{i + 1}</span>
+                    <div><h3 className="font-display text-xl font-semibold">{t}</h3><p className="mt-1 max-w-md text-white/65">{d}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="mx-auto"><Phone style={{ transform: "rotate(4deg)" }}><AlertsScreen /></Phone></div>
+          </div>
+          <div className="thermal absolute inset-x-0 bottom-0 h-1.5" aria-hidden />
         </div>
       </section>
 
       {/* Safety */}
-      <section id="safety" className="border-y border-line bg-paper">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-14 sm:flex-row sm:items-start">
-          <ShieldCheck className="shrink-0 text-teal" size={28} />
-          <div className="max-w-3xl">
+      <section id="safety" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+        <div className="flex flex-col gap-6 rounded-[28px] border border-line p-8 sm:flex-row sm:items-center sm:p-10">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-teal/10 text-teal"><ShieldCheck size={28} /></span>
+          <div>
             <h2 className="font-display text-2xl font-semibold">A prototype, not yet a medical device</h2>
-            <p className="mt-3 leading-relaxed text-ink-soft">
-              The dashboard currently runs on simulated data. Alert limits for temperature and heart rate are placeholders,
-              and health professionals must define and validate them before B-ICT is used with anyone.
+            <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">
+              The dashboard runs on simulated data for now. Temperature and heart-rate limits are placeholders that health professionals must define and validate before B-ICT is used with anyone.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Closing */}
-      <section className="mx-auto max-w-6xl px-6 py-24 text-center">
-        <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold leading-tight">See the live dashboard with the demo account.</h2>
-        <p className="mt-4 text-ink-soft">Sign in with staff@bict.local and the password bict1234.</p>
-        <Link href="/login" className="mt-8 inline-block rounded-lg bg-ink px-6 py-3 font-medium text-white hover:bg-teal-deep">Open the dashboard</Link>
+      {/* CTA */}
+      <section className="px-4 pb-6">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[40px] bg-paper px-8 pt-16 text-center sm:px-14">
+          <div className="dot-grid absolute inset-0" aria-hidden />
+          <div className="relative">
+            <h2 className="mx-auto max-w-2xl font-display text-4xl font-semibold leading-tight sm:text-5xl">See it live in under a minute.</h2>
+            <p className="mt-4 text-ink-soft">Sign in with the demo account: staff@bict.local, password bict1234.</p>
+            <Link href="/login" className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-medium text-white hover:bg-teal-deep">
+              Open the live demo <ArrowUpRight size={18} />
+            </Link>
+            <div className="mx-auto mt-14 h-[300px] w-fit overflow-hidden">
+              <Phone><LiveScreen /></Phone>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-ink-soft">
-          <Brand />
-          <p>© {new Date().getFullYear()} Sensia Labs. B-ICT heated monitoring garment.</p>
-        </div>
+      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10 text-sm text-ink-soft">
+        <Brand />
+        <p>© {new Date().getFullYear()} Sensia Labs. B-ICT heated monitoring garment.</p>
       </footer>
     </div>
-  );
-}
-
-function Band({ c, t, d }: { c: string; t: string; d: string }) {
-  return (
-    <div className="flex gap-3">
-      <span className={`mt-1.5 h-3 w-3 shrink-0 rounded-sm ${c}`} />
-      <div><p className="font-medium">{t}</p><p className="text-sm text-ink-soft">{d}</p></div>
-    </div>
-  );
-}
-
-function Step({ n, t, d }: { n: number; t: string; d: string }) {
-  return (
-    <li>
-      <span className="font-display text-5xl font-semibold text-teal/30 tnum">{n}</span>
-      <h3 className="mt-2 font-display text-xl font-semibold">{t}</h3>
-      <p className="mt-2 leading-relaxed text-ink-soft">{d}</p>
-    </li>
-  );
-}
-
-function Feature({ icon, t, d }: { icon: React.ReactNode; t: string; d: string }) {
-  return (
-    <li className="flex gap-4">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal/10 text-teal">{icon}</span>
-      <div><p className="font-medium">{t}</p><p className="text-sm leading-relaxed text-ink-soft">{d}</p></div>
-    </li>
   );
 }

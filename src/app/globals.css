@@ -39,3 +39,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .live-dot, .phone-rise { animation: none; }
 }
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float { animation: float-y 6s ease-in-out infinite; }
+.float-late { animation: float-y 6s ease-in-out 3s infinite; }
+@media (prefers-reduced-motion: reduce) { .float, .float-late { animation: none; } }
+
+.dot-grid { background-image: radial-gradient(#12302f14 1px, transparent 1px); background-size: 22px 22px; }
