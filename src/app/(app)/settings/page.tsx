@@ -13,6 +13,7 @@ async function Account() {
     <Card title="Account">
       <p className="font-medium">{user.name}</p>
       <p className="text-sm text-ink-soft">{user.email}</p>
+      <a href="/profile" className="mt-3 inline-block text-sm font-medium text-brand hover:underline">Edit profile and password</a>
       <form action={logout} className="mt-4">
         <button className="rounded-lg border border-line px-3 py-1.5 text-sm font-medium hover:border-ink">Sign out</button>
       </form>

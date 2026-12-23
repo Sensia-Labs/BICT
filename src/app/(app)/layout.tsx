@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { LogOut } from "lucide-react";
 import { Brand } from "@/components/brand";
@@ -10,11 +11,13 @@ async function UserBlock() {
   const initials = user.name.split(" ").map((p) => p[0]).join("").slice(0, 2);
   return (
     <div className="flex items-center gap-3">
+      <Link href="/profile" className="flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 -m-1 hover:bg-white" title="Your profile">
       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">{initials}</span>
       <div className="hidden min-w-0 flex-1 lg:block">
         <p className="truncate text-sm font-medium">{user.name}</p>
         <p className="truncate text-xs text-ink-soft">{user.email}</p>
       </div>
+      </Link>
       <form action={logout}>
         <button aria-label="Sign out" title="Sign out" className="rounded-md p-2 text-ink-soft hover:bg-white hover:text-ink">
           <LogOut size={16} />
