@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plex);
+  --font-display: var(--font-nunito);
+
+  /* Brand (from the bict logo) */
+  --color-brand: #1e56e0;
+  --color-brand-deep: #1745b8;
+  --color-cream: #faf2da;
+  --color-night: #0c1a3a;
+
+  --color-paper: #f5f7fb;
+  --color-ink: #0c1a3a;
+  --color-ink-soft: #52607d;
+  --color-line: #e3e8f2;
+  --color-teal: #12a26a;
+  --color-teal-deep: #0e8457;
+  --color-cold: #2fa8e0;
+  --color-warm: #f29d35;
+  --color-hot: #e5484d;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-display); letter-spacing: -0.015em; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* The thermal scale: the product's signature, used sparingly. */
+/* Stops match the 34–39 °C scale: cold below 35.5 (30%), in range to 37.5 (70%). */
+.thermal { background: linear-gradient(90deg, #2fa8e0 0%, #2fa8e0 20%, #12a26a 36%, #12a26a 64%, #f29d35 78%, #e5484d 100%); }
+
+:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px) rotate(var(--r, 0deg)); } to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); } }
+.phone-rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .phone-rise { animation: none; }
+}
+
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float { animation: float-y 6s ease-in-out infinite; }
+.float-late { animation: float-y 6s ease-in-out 3s infinite; }
+@media (prefers-reduced-motion: reduce) { .float, .float-late { animation: none; } }
+
+.dot-grid { background-image: radial-gradient(#0c1a3a14 1px, transparent 1px); background-size: 22px 22px; }
+
+/* Nunito headings read light at 600; match the chunkier bict wordmark. */
+.font-display.font-semibold { font-weight: 800; }
+
+/* Map pin */
+.bict-pin { position: relative; display: block; width: 28px; height: 28px; }
+.bict-pin-dot { position: absolute; inset: 7px; border-radius: 9999px; background: #1e56e0; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(12,26,58,.35); }
+.bict-pin-pulse { position: absolute; inset: 0; border-radius: 9999px; background: rgba(30,86,224,.25); animation: pin-pulse 2s ease-out infinite; }
+@keyframes pin-pulse { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bict-pin-pulse { animation: none; } }
+.leaflet-container { font-family: var(--font-plex); }
+
+/* HUD frame for the body scan */
+.hud-grid {
+  background-image: linear-gradient(rgba(127,216,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(127,216,255,.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 35% 50%, black 30%, transparent 80%);
+}
+.hud-corner { position: absolute; width: 18px; height: 18px; border-color: rgba(127,216,255,.5); }
+
+@keyframes zone-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.zone-pulse { animation: zone-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .zone-pulse { animation: none; opacity: .8; } }

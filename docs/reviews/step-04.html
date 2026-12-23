@@ -1,0 +1,81 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B-ICT: Step 4 review</title><style>
+@page{size:A4;margin:16mm 16mm}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#12302f}
+h1{font-size:20pt;margin:0 0 2px}h2{break-after:avoid;font-size:13pt;margin:18px 0 6px;color:#0f7a6c;border-bottom:1px solid #dce5e3;padding-bottom:3px}
+.sub{color:#4a6462;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #dce5e3;padding:4px 7px;text-align:left;vertical-align:top}th{background:#f4f7f6}
+code{font:9pt Menlo,monospace;background:#f4f7f6;padding:1px 4px;border-radius:3px}
+.note{border-left:4px solid #e8962e;background:#fdf4e7;padding:8px 12px;margin:10px 0}
+.shots{display:flex;gap:8px;page-break-inside:avoid;margin-top:8px}.shots figure{margin:0;flex:1;text-align:center;font-size:8.5pt;color:#4a6462}
+.shots img{width:100%;border:1px solid #dce5e3;border-radius:6px}
+.ok{color:#0f7a6c;font-weight:700}.todo{color:#b06d10;font-weight:700}
+</style></head><body><h1>B-ICT: Step 4 review</h1>
+<div class="sub">Full-stack web rebuild, landing page and new visual design · 23 December 2026 · Prototype, not a medical device</div>
+
+<h2>1. Summary</h2>
+<p>The Expo mobile app was replaced by a <b>full-stack web app</b> on Next.js 16 with a <b>PostgreSQL</b> database. It works on phones, tablets and computers from a browser. This step also added a public <b>landing page</b> with phone mockups of the app, and a new visual design for every screen.</p>
+<p>The design is built around a <b>thermal scale</b>, from cold blue through in-range teal to warm amber and alert red. It colours the body map and each zone's temperature bar, and it runs under the logo.</p>
+<div class="note">Data is still <b>simulated</b>, and alert limits are <b>placeholders</b> that health professionals must validate. The landing page and the app both say so.</div>
+
+<h2>2. Stack</h2>
+<table>
+<tr><th>Layer</th><th>Choice</th></tr>
+<tr><td>App and API</td><td>Next.js 16 (App Router, Server Actions, route handlers), TypeScript</td></tr>
+<tr><td>Database</td><td>PostgreSQL 16 with Drizzle ORM. Tables: <code>users</code>, <code>readings</code>, <code>alerts</code>, <code>settings</code>. Migrations are in <code>drizzle/</code></td></tr>
+<tr><td>Sign-in</td><td>Real accounts in Postgres. Passwords are stored as bcrypt hashes, and the session is a signed, HTTP-only cookie (<code>jose</code>). <code>src/proxy.ts</code> protects every app page</td></tr>
+<tr><td>Interface</td><td>Tailwind CSS 4, Recharts, lucide icons, Bricolage Grotesque (headings) and IBM Plex Sans (text)</td></tr>
+<tr><td>Data</td><td>A server-side simulator saves one reading every 2 s, then opens and clears alerts. Turn it off with <code>SIMULATOR=off</code></td></tr>
+</table>
+
+<h2>3. Pages</h2>
+<table>
+<tr><th>Page</th><th>Content</th></tr>
+<tr><td><code>/</code> Landing (public)</td><td>Hero with two phone mockups (Live and Alerts), thermal-scale explainer, how it works, features with a third phone mockup (zone detail), safety note, demo sign-in</td></tr>
+<tr><td><code>/login</code></td><td>Sign-in form beside a phone mockup</td></tr>
+<tr><td><code>/dashboard</code> Live</td><td>Heart rate, battery, connection and position; body map; five zone tiles placed on the thermal scale; 3-minute heart-rate chart; open alerts. Refreshes every 2 s</td></tr>
+<tr><td><code>/zones/[id]</code></td><td>One zone's temperature, heater, sensor and chart</td></tr>
+<tr><td><code>/alerts</code></td><td>Active and cleared alerts. Acknowledging records who did it</td></tr>
+<tr><td><code>/history</code></td><td>Temperature and heart rate over 15 min, 1 h, 6 h or 24 h</td></tr>
+<tr><td><code>/settings</code></td><td>Account, sign out, GPS switch, alert limits</td></tr>
+</table>
+
+<h2>4. Verification</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>TypeScript, ESLint, production build</td><td class="ok">Pass</td></tr>
+<tr><td>Signed-out visitors: landing opens; app pages redirect to /login; API answers 401</td><td class="ok">Pass</td></tr>
+<tr><td>Sign in through the real form in Chrome (Playwright), then Live and Alerts</td><td class="ok">Pass</td></tr>
+<tr><td>Every app page answers 200 when signed in</td><td class="ok">Pass</td></tr>
+<tr><td>Landing page at 390 px wide: no sideways scrolling</td><td class="ok">Pass</td></tr>
+<tr><td>Real phone, deployed server, real garment data</td><td class="todo">Not yet done</td></tr>
+</table>
+
+<div class="shots">
+<figure><img src="img/w1_landing.png"><figcaption>Landing page, desktop</figcaption></figure>
+<figure style="flex:.35"><img src="img/w2_landing_mobile.png"><figcaption>Landing, phone</figcaption></figure>
+</div>
+<div class="shots">
+<figure><img src="img/w3_signin.png"><figcaption>Sign in</figcaption></figure>
+<figure><img src="img/w5_alerts.png"><figcaption>Alerts</figcaption></figure>
+</div>
+<div class="shots">
+<figure><img src="img/w4_dashboard.png"><figcaption>Live dashboard</figcaption></figure>
+</div>
+
+<h2>5. Limitations</h2>
+<ul>
+<li>No password reset or account management yet. The demo user is created by <code>npm run db:seed</code>.</li>
+<li>The browser polls every 2 s instead of receiving pushed updates. That is fine for one garment and should move to server-sent events when there are many.</li>
+<li>Only one garment is supported. The database has no notion of devices or wearers yet.</li>
+<li>Postgres runs locally on port 5434 (<code>~/.bict-pg</code>). It is not deployed.</li>
+</ul>
+
+<h2>6. Next steps</h2>
+<ol>
+<li>Add devices and wearers to the schema, so one team can follow several garments.</li>
+<li>Receive real data from Huawei IoTDA through an API route, and turn off the simulator.</li>
+<li>Add password reset and staff accounts managed by an admin.</li>
+<li>Deploy the app and a managed Postgres (for example Vercel with Neon).</li>
+<li>Have health professionals validate the alert limits.</li>
+</ol>
+</body></html>
