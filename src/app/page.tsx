@@ -51,10 +51,10 @@ export default function Landing() {
         {/* Phone stage */}
         <div className="relative mx-auto mt-16 h-[560px] max-w-5xl sm:h-[620px]">
           <div className="absolute left-1/2 top-20 hidden -translate-x-[135%] md:block">
-            <Phone size="sm" className="phone-rise" style={{ "--r": "-8deg", animationDelay: ".2s" } as React.CSSProperties}><AlertsScreen /></Phone>
+            <Phone size="sm" finish="black" tab="alerts" className="phone-rise" style={{ "--r": "-8deg", animationDelay: ".2s" } as React.CSSProperties}><AlertsScreen /></Phone>
           </div>
           <div className="absolute left-1/2 top-20 hidden translate-x-[35%] md:block">
-            <Phone size="sm" className="phone-rise" style={{ "--r": "8deg", animationDelay: ".3s" } as React.CSSProperties}><ZoneScreen /></Phone>
+            <Phone size="sm" finish="black" className="phone-rise" style={{ "--r": "8deg", animationDelay: ".3s" } as React.CSSProperties}><ZoneScreen /></Phone>
           </div>
           <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2">
             <Phone className="phone-rise"><LiveScreen /></Phone>
@@ -78,7 +78,7 @@ export default function Landing() {
       </header>
 
       {/* Stats strip */}
-      <section className="relative z-10 -mt-24 px-6">
+      <section className="relative z-10 -mt-14 px-6">
         <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-[0_30px_60px_-30px_rgba(18,48,47,.25)] md:grid-cols-4">
           {[["5", "body zones measured and warmed"], ["2 s", "between readings"], ["24 h", "of history for every zone"], ["0", "apps to install"]].map(([v, l]) => (
             <div key={l} className="bg-white px-6 py-7">
@@ -193,7 +193,7 @@ export default function Landing() {
                 ))}
               </ol>
             </div>
-            <div className="mx-auto"><Phone style={{ transform: "rotate(4deg)" }}><AlertsScreen /></Phone></div>
+            <div className="mx-auto"><Phone tab="alerts" style={{ transform: "rotate(4deg)" }}><AlertsScreen /></Phone></div>
           </div>
           <div className="thermal absolute inset-x-0 bottom-0 h-1.5" aria-hidden />
         </div>

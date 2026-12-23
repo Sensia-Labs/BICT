@@ -32,7 +32,7 @@ export function LiveScreen() {
         <span className="flex items-center gap-1.5 text-[10px] text-ink-soft"><span className="h-1.5 w-1.5 rounded-full bg-teal" />Updated now</span>
       </div>
       <div className="mt-2 rounded-2xl bg-paper p-3">
-        <BodyMap zones={SAMPLE} linked={false} className="mx-auto h-44 w-auto" />
+        <BodyMap zones={SAMPLE} linked={false} className="mx-auto h-36 w-auto" />
       </div>
       <div className="mt-3 rounded-2xl border border-line p-3">
         <div className="flex items-center justify-between text-[11px] text-ink-soft">
