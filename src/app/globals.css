@@ -71,3 +71,7 @@ body {
   mask-image: radial-gradient(ellipse at 35% 50%, black 30%, transparent 80%);
 }
 .hud-corner { position: absolute; width: 18px; height: 18px; border-color: rgba(127,216,255,.5); }
+
+@keyframes zone-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.zone-pulse { animation: zone-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .zone-pulse { animation: none; opacity: .8; } }

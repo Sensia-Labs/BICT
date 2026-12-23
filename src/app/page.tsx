@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Bell, Check, Flame, HeartPulse, Laptop, MapPin, ShieldCheck, Smartphone } from "lucide-react";
 import { Brand } from "@/components/brand";
-import { BodyMap } from "@/components/body-map";
+import { BodyPhotoMap } from "@/components/body-photo-map";
 import { Chip, Phone } from "@/components/landing/phone";
 import { AlertsScreen, LiveScreen, SAMPLE, ZoneScreen } from "@/components/landing/screens";
 
@@ -99,16 +99,16 @@ export default function Landing() {
 
         <div className="mt-14 grid gap-5 md:grid-cols-6">
           {/* Body map: large */}
-          <article className="relative overflow-hidden rounded-[28px] bg-paper p-8 md:col-span-3 md:row-span-2">
+          <article className="relative overflow-hidden rounded-[28px] bg-[#02050d] p-8 text-white md:col-span-3 md:row-span-2">
             <h3 className="font-display text-2xl font-semibold">A body map in colour</h3>
-            <p className="mt-2 max-w-sm text-ink-soft">Each zone takes the colour of its skin temperature: blue too cold, teal in range, red too warm.</p>
+            <p className="mt-2 max-w-sm text-white/65">Each zone takes the colour of its skin temperature: blue too cold, green in range, red too warm.</p>
             <div className="mt-8 flex items-end justify-between gap-6">
-              <BodyMap zones={SAMPLE} linked={false} className="h-72 w-auto" />
+              <BodyPhotoMap zones={SAMPLE} linked={false} callouts={false} className="h-80" />
               <ul className="hidden space-y-3 pb-2 text-sm sm:block">
                 {SAMPLE.map((z) => (
-                  <li key={z.id} className="flex items-center justify-between gap-6 rounded-xl bg-white px-3 py-2">
-                    <span className="text-ink-soft">{z.name}</span>
-                    <span className={`font-semibold tnum ${z.skinTempC! < 35.5 ? "text-cold" : "text-teal"}`}>{z.skinTempC!.toFixed(1)}°</span>
+                  <li key={z.id} className="flex items-center justify-between gap-6 rounded-xl bg-white/[.06] px-3 py-2">
+                    <span className="text-white/65">{z.name}</span>
+                    <span className={`font-semibold tnum ${z.skinTempC! < 35.5 ? "text-cold" : "text-[#4ade9b]"}`}>{z.skinTempC!.toFixed(1)}°</span>
                   </li>
                 ))}
               </ul>

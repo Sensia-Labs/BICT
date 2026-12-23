@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Battery, BatteryLow, BellRing, HeartPulse, Radio, Thermometer, Wifi } from "lucide-react";
 import { useLive } from "@/components/use-live";
-import { BodyMap } from "@/components/body-map";
+import { BodyPhotoMap } from "@/components/body-photo-map";
 import { Body3D } from "@/components/body3d/body-3d";
 import { LiveMap, useTrack } from "@/components/map/live-map";
 import { ZoneList } from "@/components/zone-list";
@@ -29,7 +29,7 @@ const ago = (t: string) => {
 export default function LivePage() {
   const { data, error } = useLive();
   const [hover, setHover] = useState<ZoneId | null>(null);
-  const [view, setView] = useState<"3d" | "2d">("3d");
+  const [view, setView] = useState<"body" | "3d">("body");
   const track = useTrack(15);
   const s = data?.snapshot;
 
@@ -104,27 +104,26 @@ export default function LivePage() {
           <div className="relative flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="font-display text-xl font-semibold">Body map</h2>
-              <p className="text-sm text-cream/60">{view === "3d" ? "Drag to turn the body. Point at a zone to highlight it, click to open it." : "Front and back. Point at a zone to find it on the body."}</p>
+              <p className="text-sm text-cream/60">{view === "3d" ? "Drag to turn the body. Point at a zone to highlight it, click to open it." : "Point at a zone to highlight it, click to open it."}</p>
             </div>
             <div role="group" aria-label="Body view" className="flex rounded-lg bg-white/10 p-1 text-sm">
-              {(["3d", "2d"] as const).map((v) => (
+              {(["body", "3d"] as const).map((v) => (
                 <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
-                  className={`rounded-md px-3 py-1 font-medium ${view === v ? "bg-white text-night" : "text-cream/70 hover:text-cream"}`}>{v.toUpperCase()}</button>
+                  className={`rounded-md px-3 py-1 font-medium ${view === v ? "bg-white text-night" : "text-cream/70 hover:text-cream"}`}>{v === "body" ? "Body" : "3D"}</button>
               ))}
             </div>
           </div>
-          <div className="relative mt-6 grid items-center gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-            <div className="relative h-[460px]">
+          <div className="relative mt-4">
+            <div className="relative h-[480px]">
               {view === "3d"
                 ? <Body3D zones={s.zones} active={hover} onHover={setHover} />
-                : <BodyMap zones={s.zones} dark active={hover} className="mx-auto h-[400px] w-auto max-w-full" />}
+                : <BodyPhotoMap zones={s.zones} active={hover} onHover={setHover} className="h-[470px]" />}
               <div className="absolute bottom-0 left-0 flex items-center gap-3 text-xs text-cream/70">
                 <Key c="#2fa8e0" t="Too cold" /><Key c="#12a26a" t="In range" /><Key c="#e5484d" t="Too warm" />
               </div>
             </div>
-            <div>
-              <ZoneList zones={s.zones} onHover={setHover} />
-              <div className="mt-4 flex justify-between px-3 text-[11px] text-cream/45 tnum"><span>34 °C</span><span>36.5 °C</span><span>39 °C</span></div>
+            <div className="mt-6">
+              <ZoneList zones={s.zones} onHover={setHover} active={hover} />
             </div>
           </div>
         </section>
