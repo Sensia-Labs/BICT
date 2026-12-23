@@ -13,6 +13,9 @@ export const ZONE_NAMES: Record<ZoneId, string> = {
 
 const TARGET: Record<ZoneId, number> = { Z1: 36.7, Z2: 36.6, Z3: 36.2, Z4: 36.0, Z5: 36.4 };
 
+// Starting point of the simulated walk (Lomé, near the lagoon).
+const BASE: [number, number] = [6.1365, 1.2255];
+
 const jitter = (v: number, a: number) => v + (Math.random() * 2 - 1) * a;
 const round1 = (v: number) => Math.round(v * 10) / 10;
 
@@ -50,8 +53,10 @@ class Simulator {
     // Drain to 15 %, then "charge" back to full.
     this.charging = this.charging ? this.battery < 98 : this.battery <= 15;
     this.battery = Math.min(100, Math.max(5, this.battery + (this.charging ? 0.8 : -0.03)));
-    this.lat += 0.0003;
-    this.lon += 0.0002;
+    // Walk a slow loop (about 900 m round) so the map shows a real track.
+    const a = this.tick / 150;
+    this.lat = BASE[0] + 0.0028 * Math.sin(a) + 0.0006 * Math.sin(a * 3.1);
+    this.lon = BASE[1] + 0.0038 * Math.cos(a) + 0.0004 * Math.cos(a * 2.3);
 
     const snap: Omit<Snapshot, "t"> = {
       zones,
