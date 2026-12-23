@@ -11,12 +11,27 @@ export const users = pgTable("users", {
   passwordChangedAt: timestamp("password_changed_at", { withTimezone: true }),
 });
 
+/** A B-ICT module (the electronics in the garment) allowed to send readings. */
+export const devices = pgTable("devices", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  serial: text("serial").notNull().unique(),
+  /** SHA-256 of the key code; the code itself is shown once and never stored. */
+  keyHash: text("key_hash").notNull(),
+  keyHint: text("key_hint").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdBy: text("created_by"),
+  lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
+});
+
 /** One row per garment snapshot (every 2 s from the simulator, later from Huawei IoTDA). */
 export const readings = pgTable(
   "readings",
   {
     id: serial("id").primaryKey(),
     t: timestamp("t", { withTimezone: true }).notNull().defaultNow(),
+    /** Null for simulated readings. */
+    deviceId: integer("device_id").references(() => devices.id, { onDelete: "set null" }),
     zones: jsonb("zones").$type<Zone[]>().notNull(),
     bpm: integer("bpm"),
     signalQuality: text("signal_quality").notNull(),

@@ -29,7 +29,7 @@ const ago = (t: string) => {
 export default function LivePage() {
   const { data, error } = useLive();
   const [hover, setHover] = useState<ZoneId | null>(null);
-  const [view, setView] = useState<"body" | "3d">("body");
+  const [view, setView] = useState<"body" | "3d">("3d");
   const track = useTrack(15);
   const s = data?.snapshot;
 
@@ -107,9 +107,9 @@ export default function LivePage() {
               <p className="text-sm text-cream/60">{view === "3d" ? "Drag to turn the body. Point at a zone to highlight it, click to open it." : "Point at a zone to highlight it, click to open it."}</p>
             </div>
             <div role="group" aria-label="Body view" className="flex rounded-lg bg-white/10 p-1 text-sm">
-              {(["body", "3d"] as const).map((v) => (
+              {(["3d", "body"] as const).map((v) => (
                 <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
-                  className={`rounded-md px-3 py-1 font-medium ${view === v ? "bg-white text-night" : "text-cream/70 hover:text-cream"}`}>{v === "body" ? "Body" : "3D"}</button>
+                  className={`rounded-md px-3 py-1 font-medium ${view === v ? "bg-white text-night" : "text-cream/70 hover:text-cream"}`}>{v === "body" ? "Image" : "3D"}</button>
               ))}
             </div>
           </div>

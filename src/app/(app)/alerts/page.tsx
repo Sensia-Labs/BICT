@@ -37,7 +37,7 @@ function Group({ title, empty, items }: { title: string; empty: string; items: A
           {items.map((a) => (
             <li key={a.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-white px-4 py-3 last:border-b-0">
               <PriorityBadge p={a.priority} />
-              <div className="min-w-0 flex-1">
+              <div className="min-w-[12rem] flex-1">
                 <p className="font-medium">{a.message}</p>
                 <p className="text-xs text-ink-soft">
                   Raised at {time(a.raisedAt)}{a.resolvedAt && `, cleared at ${time(a.resolvedAt)}`}
