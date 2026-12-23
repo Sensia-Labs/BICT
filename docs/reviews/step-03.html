@@ -1,0 +1,82 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B-ICT app: Step 3 review</title><style>
+@page{size:A4;margin:16mm 16mm}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1D2433}
+h1{font-size:20pt;margin:0 0 2px}h2{break-after:avoid;font-size:13pt;margin:18px 0 6px;color:#E8735A;border-bottom:1px solid #E4E1DC;padding-bottom:3px}
+.sub{color:#667085;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #E4E1DC;padding:4px 7px;text-align:left;vertical-align:top}th{background:#F6F4F1}
+code{font:9pt Menlo,monospace;background:#F6F4F1;padding:1px 4px;border-radius:3px}
+.note{border-left:4px solid #C98A00;background:#FFF8E6;padding:8px 12px;margin:10px 0}
+.shots{display:flex;gap:8px;page-break-inside:avoid}.shots figure{margin:0;flex:1;text-align:center;font-size:8.5pt;color:#667085}
+.shots img{width:100%;border:1px solid #E4E1DC;border-radius:6px}
+.ok{color:#1F9D6B;font-weight:700}.todo{color:#C98A00;font-weight:700}
+</style></head><body><h1>B-ICT monitoring app: Step 3 review</h1>
+<div class="sub">Coded app updated to the upgraded Figma design · 23 December 2026 · Prototype, not a medical device</div>
+
+<h2>1. Summary</h2>
+<p>The upgraded Figma design (Mobile screens page) is now in the React Native app. The main additions are a <b>staff sign-in and password-recovery flow</b>, the redesigned dashboard (status card, body map, transfer timer), the signal-quality meter, the event log, the history time ranges, the new Settings screen with <b>Sign out</b>, and colours and text sizes taken directly from the Figma variables.</p>
+<div class="note">Sign-in is a <b>demo</b>: there is no account server yet. Any valid e-mail with a password of 8+ characters is accepted, and no reset e-mail is sent ("Open demo reset link" stands in for it). Every sign-in screen says this. Real accounts must come from Huawei Cloud before any real use.</div>
+
+<h2>2. What changed in the Figma upgrade, and how it was implemented</h2>
+<table>
+<tr><th>Figma change</th><th>In the app</th></tr>
+<tr><td>6 access screens: Sign in, Sign-in error, Forgot password, Check your email, Create new password, Password updated</td><td>All 6 built in <code>src/app/(auth)/</code>. The monitoring screens are protected: without a session the app always opens on Sign in, and signing out returns there.</td></tr>
+<tr><td>Primary button is now dark (text colour fill)</td><td>Done. In Dark mode the label switches to the surface colour, so the text stays readable (the Figma version would put white text on a near-white button).</td></tr>
+<tr><td>Status card turns red when a priority alert is open</td><td>Coral normally, red with a priority alert, neutral with an amber border when offline ("No data for N s · Local protections keep running").</td></tr>
+<tr><td>Settings: profile and Sign out</td><td>Done; the signed-in e-mail is shown. Notification toggles are on screen but do nothing yet.</td></tr>
+<tr><td>Alerts: "Showing 2 of 3 acknowledged alerts"</td><td>Acknowledged alerts are paged 10 at a time with "Show more". Acknowledging records who did it ("by you").</td></tr>
+<tr><td>Android versions of all screens (412 × 894)</td><td>The same code serves Android and iOS. Phone layouts were checked at 412 px wide.</td></tr>
+</table>
+
+<h2>3. New and changed code</h2>
+<table>
+<tr><th>File</th><th>Role</th></tr>
+<tr><td><code>src/theme/index.ts</code></td><td>Colours (Light/Dark) and text sizes copied from the Figma variables and text styles</td></tr>
+<tr><td><code>src/services/auth.tsx</code></td><td>Demo sign-in, sign-out, password reset; the session is saved on the device</td></tr>
+<tr><td><code>src/app/_layout.tsx</code></td><td>Protected routes: the app opens on sign-in unless a session exists</td></tr>
+<tr><td><code>src/components/ui.tsx</code>, <code>AuthShell.tsx</code>, <code>ZoneCard.tsx</code>, <code>ZoneGrid.tsx</code>, <code>AlertCard.tsx</code>, <code>BodyMap.tsx</code></td><td>Code versions of the Figma components</td></tr>
+<tr><td><code>src/services/store.tsx</code></td><td>Adds the transfer start time, an event log (alerts, acknowledgements, heating changes, signal loss) and who acknowledged each alert</td></tr>
+</table>
+
+<h2>4. Verification</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>TypeScript check, web production build</td><td class="ok">Pass</td></tr>
+<tr><td>Automated run in Chrome (phone size 412 × 894): wrong password → error; forgot password → check e-mail → new password → updated; sign in; wait 66 s; every tab; acknowledge an alert; zone detail; heart rate; sign out</td><td class="ok">All steps pass, no console errors. The app returns to /sign-in after sign-out</td></tr>
+<tr><td>Light and Dark mode, phone and desktop width</td><td class="ok">Checked from screenshots</td></tr>
+<tr><td>Real Android / iOS device</td><td class="todo">Not yet tested</td></tr>
+</table>
+
+<div class="shots">
+<figure><img src="img/a1_signin.png"><figcaption>Sign in (dark)</figcaption></figure>
+<figure><img src="img/a2_error.png"><figcaption>Sign-in error</figcaption></figure>
+<figure><img src="img/a4_check.png"><figcaption>Check your email</figcaption></figure>
+<figure><img src="img/a6_updated.png"><figcaption>Password updated</figcaption></figure>
+</div>
+<div class="shots" style="margin-top:8px">
+<figure><img src="img/b1_dashboard.png"><figcaption>Dashboard with open alerts (dark)</figcaption></figure>
+<figure><img src="img/b3_alerts_ack.png"><figcaption>Alerts after acknowledging</figcaption></figure>
+<figure><img src="img/l2_zone.png"><figcaption>Zone detail</figcaption></figure>
+<figure><img src="img/l6_settings.png"><figcaption>Settings with Sign out</figcaption></figure>
+</div>
+<div class="shots" style="margin-top:8px"><figure style="max-width:80%;margin:0 auto"><img src="img/l7_desktop.png"><figcaption>Desktop width (1280): zones on one row</figcaption></figure></div>
+
+<h2>5. Remaining gaps against the design</h2>
+<ul>
+<li><b>Desktop sidebar</b> (Figma "Desktop" page) is not built: desktop still uses the bottom tab bar, with a wider layout.</li>
+<li>No embedded map yet: the Location screen shows a placeholder and an "Open in OpenStreetMap" button.</li>
+<li>No export of the transfer report; the battery card shows the module status instead of the remaining time (the module doesn't report that yet).</li>
+<li>The font is the system font; Figma uses Inter. A decision is still needed.</li>
+</ul>
+
+<h2>6. Notes on the Figma file</h2>
+<ul>
+<li>On the Mobile screens page, the original iOS screens 01–08 are all stacked at the same position, and the "Mobile screens" frame that held them is empty. This was probably an accident while editing; nothing was changed in Figma in this step.</li>
+<li>The new dark primary button has white text bound to <code>text/on-accent</code>. In Dark mode its fill becomes near-white, so the label is unreadable. Suggested fix: bind the label to <code>bg/surface</code>.</li>
+</ul>
+
+<h2>7. Proposed next steps</h2>
+<ol>
+<li>Test on real Android and iOS phones with Expo Go.</li>
+<li>Build the desktop sidebar layout.</li>
+<li>Define the Huawei Cloud account model (roles, password reset), then connect IoTDA data.</li>
+</ol></body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B-ICT app: Step 2 review</title><style>
+@page{size:A4;margin:16mm 16mm}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1D2433}
+h1{font-size:20pt;margin:0 0 2px}h2{break-after:avoid;font-size:13pt;margin:18px 0 6px;color:#E8735A;border-bottom:1px solid #E4E1DC;padding-bottom:3px}
+.sub{color:#667085;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #E4E1DC;padding:4px 7px;text-align:left;vertical-align:top}th{background:#F6F4F1}
+code{font:9pt Menlo,monospace;background:#F6F4F1;padding:1px 4px;border-radius:3px}
+.note{border-left:4px solid #C98A00;background:#FFF8E6;padding:8px 12px;margin:10px 0}
+.shots{display:flex;gap:8px;page-break-inside:avoid}.shots figure{margin:0;flex:1;text-align:center;font-size:8.5pt;color:#667085}
+.shots img{width:100%;border:1px solid #E4E1DC;border-radius:6px}
+.ok{color:#1F9D6B;font-weight:700}.todo{color:#C98A00;font-weight:700}
+</style></head><body><h1>B-ICT monitoring app: Step 2 review</h1>
+<div class="sub">UI/UX design in Figma · 23 December 2026 · Prototype, not a medical device</div>
+
+<h2>1. Summary</h2>
+<p>A complete UI/UX design for the app is in Figma: <b>B-ICT Monitoring App: UI/UX</b> (https://www.figma.com/design/5ckniuK3h2g71Nz3Dz9AQF). It contains design tokens, reusable components, 8 mobile screens and a 1440 px desktop dashboard. It builds on the screens coded in step 1 and improves their hierarchy, clarity and safety messaging.</p>
+
+<h2>2. File contents</h2>
+<table>
+<tr><th>Page</th><th>Content</th></tr>
+<tr><td>Cover</td><td>Title and the six UX principles below</td></tr>
+<tr><td>Components</td><td>17 icons; Pill (6 tones); Button (primary, secondary); Banner (simulated, offline, validation); StatRow; ZoneCard (heating off, heating on, disconnected); AlertCard (3 priorities × acknowledged yes/no); MetricTile (icon can be swapped); TabBar (5 active states)</td></tr>
+<tr><td>Variables</td><td>Colour collection with <b>Light and Dark modes</b> (background, text, accent, status, one colour per zone Z1–Z5); spacing and radius; 9 text styles (Inter)</td></tr>
+<tr><td>Mobile screens</td><td>01 Dashboard · 02 Zone detail · 03 Heart rate · 04 Alerts · 05 History · 06 Location · 07 Settings · 08 Dashboard offline (dark mode)</td></tr>
+<tr><td>Desktop</td><td>Dashboard 1440: sidebar navigation, status and key-figure row, zone grid, temperature chart for all zones, alerts panel</td></tr>
+</table>
+
+<h2>3. UX principles</h2>
+<table>
+<tr><th>Principle</th><th>How the design applies it</th></tr>
+<tr><td>Status first</td><td>A large coloured card at the top answers "is everything OK?": device state, number of open alerts, transfer time. It includes a small body map of the zones.</td></tr>
+<tr><td>Never colour alone</td><td>Every state has a word and an icon as well as a colour, so it can be read by colour-blind users and in bright light.</td></tr>
+<tr><td>Show how far the data can be trusted</td><td>Banners for simulated data, stale or offline data, and unvalidated thresholds. A disconnected sensor is greyed and dashed and shows "— —", never an old value.</td></tr>
+<tr><td>Honest heart rate</td><td>A value is shown only when signal quality is good, with a signal-quality meter; gaps in the trend mark missing data.</td></tr>
+<tr><td>Alert origin</td><td>Each alert shows priority, category and origin (reliable measurement, uncertain measurement or technical fault). Acknowledging is one tap and records who acknowledged and when.</td></tr>
+<tr><td>Safety stays local</td><td>The app only monitors. The offline screen reminds users that local protections keep running on the module.</td></tr>
+</table>
+
+<h2>4. Mobile screens</h2>
+<div class="shots"><figure><img src="img/figma_mobile.png"><figcaption>01 Dashboard · 02 Zone detail · 03 Heart rate · 04 Alerts · 05 History · 06 Location · 07 Settings · 08 Offline (dark)</figcaption></figure></div>
+
+<h2>5. Desktop</h2>
+<div class="shots"><figure><img src="img/figma_desktop.png"><figcaption>Desktop dashboard, 1440 px</figcaption></figure></div>
+
+<h2>6. Components</h2>
+<div class="shots"><figure style="max-width:60%;margin:0 auto"><img src="img/figma_components.png"><figcaption>Component library</figcaption></figure></div>
+
+<h2>7. Verification</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>Every screen inspected visually in Figma after building</td><td class="ok">Fixed: collapsed component heights, clipped screens, placeholder banner text, tab label wrapping, desktop text overflow</td></tr>
+<tr><td>All text and colours editable and bound to tokens (no flattened images)</td><td class="ok">Yes</td></tr>
+<tr><td>Dark mode</td><td class="ok">Works through the variable mode (screen 08)</td></tr>
+<tr><td>Usability test with nurses or transfer staff</td><td class="todo">Not done yet</td></tr>
+<tr><td>Contrast check (WCAG AA)</td><td class="todo">Not formally checked</td></tr>
+</table>
+
+<h2>8. Open points and decisions</h2>
+<ul>
+<li><b>Differences from the coded app (step 1):</b> the design adds the status card with the body map, transfer timer, signal-quality meter, history event log, time ranges, a PDF export button, a map, notification settings and a user profile. The code doesn't have these yet.</li>
+<li>Zone Z5 has no position on the body map, because its location in the garment is still undefined.</li>
+<li>The map is drawn by hand as a placeholder. In the app it would use OpenStreetMap tiles, since Google Maps isn't available on Huawei phones.</li>
+<li>Roles and rights ("Transfer nurse") are placeholders until the specification defines them.</li>
+<li>The font is Inter; the app currently uses the system font. A decision is needed.</li>
+</ul>
+
+<h2>9. Proposed next steps</h2>
+<ol>
+<li>Review the design with the team and, if possible, with clinical staff.</li>
+<li>Bring the coded app in line with the design: tokens, status card, signal meter, event log.</li>
+<li>Then continue with the phone tests and the Huawei IoTDA connection.</li>
+</ol></body></html>

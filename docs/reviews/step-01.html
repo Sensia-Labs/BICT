@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>B-ICT app: Step 1 review</title>
+<style>
+@page{size:A4;margin:16mm 16mm}
+body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1D2433}
+h1{font-size:20pt;margin:0 0 2px}h2{break-after:avoid;font-size:13pt;margin:18px 0 6px;color:#E8735A;border-bottom:1px solid #E4E1DC;padding-bottom:3px}
+.sub{color:#667085;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border:1px solid #E4E1DC;padding:4px 7px;text-align:left;vertical-align:top}th{background:#F6F4F1}
+code{font:9pt Menlo,monospace;background:#F6F4F1;padding:1px 4px;border-radius:3px}
+.note{border-left:4px solid #C98A00;background:#FFF8E6;padding:8px 12px;margin:10px 0}
+.shots{display:flex;gap:8px;page-break-inside:avoid}.shots figure{margin:0;flex:1;text-align:center;font-size:8.5pt;color:#667085}
+.shots img{width:100%;border:1px solid #E4E1DC;border-radius:6px}
+.ok{color:#1F9D6B;font-weight:700}.todo{color:#C98A00;font-weight:700}
+</style></head><body>
+<h1>B-ICT monitoring app: Step 1 review</h1>
+<div class="sub">Project foundation and all main screens on simulated data · 23 December 2026 · Prototype, not a medical device</div>
+
+<h2>1. Summary</h2>
+<p>The cross-platform app is set up in <code>mobile-app/</code> using <b>React Native, Expo SDK 58, TypeScript and Expo Router</b>. One codebase targets Android, iOS and desktop (through the web build in a browser). All screens from the functional specification exist and run on a <b>built-in simulator</b>, because there is no garment, module or Huawei Cloud backend yet.</p>
+<div class="note">Every screen shows a banner saying the data is simulated and that alert thresholds are placeholders. The threshold values in <code>thresholds.ts</code> were chosen only to exercise the UI. Health professionals must define the real values.</div>
+
+<h2>2. What was built</h2>
+<table>
+<tr><th>Area</th><th>Content</th><th>Spec feature</th></tr>
+<tr><td>Dashboard</td><td>General status, battery, connection, last sync, open alerts; card per zone (Z1–Z5) with skin temperature and heating state; heart rate with signal quality; GPS</td><td>Dashboard</td></tr>
+<tr><td>Zone detail</td><td>Temperature, heating state, sensor status, last measurement, trend curve, alerts for that zone. A disconnected sensor is greyed out and shows "— —"</td><td>Per-zone detail</td></tr>
+<tr><td>Heart rate</td><td>A value is shown only when signal quality is good; otherwise "Insufficient signal quality". The trend leaves gaps where the signal was poor</td><td>Cardiac monitoring</td></tr>
+<tr><td>Alerts</td><td>Seven categories, three priority levels, origin (reliable, uncertain, technical), acknowledge button, Open/All filter, count badge on the tab</td><td>Alerts</td></tr>
+<tr><td>History</td><td>Skin temperature for all zones on one chart, heart-rate chart, alert counts</td><td>History and charts</td></tr>
+<tr><td>Location</td><td>GPS status, coordinates, accuracy, source, link to OpenStreetMap</td><td>GPS / map view</td></tr>
+<tr><td>Settings</td><td>Location on/off (saved on the device), version, data source, disclaimer</td><td>Settings</td></tr>
+<tr><td>Offline</td><td>The last data received is saved on the device and shown with a "connection lost" banner when no fresh data arrives within 15 s</td><td>Offline mode</td></tr>
+</table>
+
+<h2>3. Architecture</h2>
+<table>
+<tr><th>File</th><th>Role</th></tr>
+<tr><td><code>src/services/types.ts</code></td><td>Data model: zones, cardiac, device, GPS, alerts. It also defines the <code>DataSource</code> interface that every data source implements</td></tr>
+<tr><td><code>src/services/simulator.ts</code></td><td>Simulated garment. Z4's sensor drops out about every 80 s and the heart-rate signal degrades about every 50 s, so the fault states can be seen</td></tr>
+<tr><td><code>src/services/alerts.ts</code></td><td>Rules that turn a snapshot into alerts. An alert is raised once, when its condition starts</td></tr>
+<tr><td><code>src/services/store.tsx</code></td><td>Shared app state: latest snapshot, about 6 min of history, alerts, settings, stale-data detection</td></tr>
+<tr><td><code>src/services/thresholds.ts</code></td><td>Placeholder thresholds, flagged <code>THRESHOLDS_CLINICALLY_VALIDATED = false</code></td></tr>
+<tr><td><code>src/app/</code></td><td>Screens (Expo Router: one file per route)</td></tr>
+</table>
+<p>The screens only talk to the <code>DataSource</code> interface. Connecting Huawei Cloud later means writing a second implementation of it, without changing the screens.</p>
+
+<h2>4. Verification</h2>
+<table>
+<tr><th>Check</th><th>Result</th></tr>
+<tr><td>TypeScript strict typecheck (<code>tsc --noEmit</code>)</td><td class="ok">Pass</td></tr>
+<tr><td>Web production build (<code>expo export --platform web</code>)</td><td class="ok">Pass</td></tr>
+<tr><td>Ran in Chrome at phone size (390×844) and desktop size (1280×900); waited 66 s, then went through every tab</td><td class="ok">All screens render; alerts raised, badge updated, disconnected sensor shown correctly</td></tr>
+<tr><td>Android / iOS on a real device or emulator</td><td class="todo">Not yet tested</td></tr>
+</table>
+
+<div class="shots">
+<figure><img src="img/m_dashboard.png"><figcaption>Dashboard (Z4 disconnected)</figcaption></figure>
+<figure><img src="img/m_zone.png"><figcaption>Zone detail</figcaption></figure>
+<figure><img src="img/m_alerts.png"><figcaption>Alerts</figcaption></figure>
+<figure><img src="img/m_history.png"><figcaption>History</figcaption></figure>
+</div>
+<div class="shots" style="margin-top:8px"><figure style="max-width:75%;margin:0 auto"><img src="img/desktop.png"><figcaption>Desktop layout (dark mode): content is capped at 960 px wide and the zone cards sit on one row</figcaption></figure></div>
+
+<h2>5. Known limitations</h2>
+<ul>
+<li>History is kept only in memory (about 6 min) and is lost when the app restarts. Alerts are not saved either.</li>
+<li>No embedded map yet: the Location screen shows coordinates and a link to OpenStreetMap.</li>
+<li>No user accounts or roles; the exact rights are still to be defined in the specification.</li>
+<li>No push notifications. On Huawei phones without Google services they will need HMS Push Kit.</li>
+<li>Body temperature and SpO2 are not shown, because the spec hasn't decided whether the app displays them.</li>
+<li>The heating state shown is reported by the module. The app never controls heating, which is intended: safety stays local.</li>
+</ul>
+
+<h2>6. Proposed next steps</h2>
+<ol>
+<li>Test on Android and iOS with Expo Go, and fix any platform-specific issues.</li>
+<li>Save history and alerts on the device, and add history time ranges.</li>
+<li>Define the Huawei IoTDA product model and write a <code>HuaweiCloudSource</code> that implements <code>DataSource</code>.</li>
+<li>Add login and roles once the rights are defined.</li>
+<li>Add an embedded map and notifications that also work on Huawei phones.</li>
+</ol>
+
+<h2>7. How to run</h2>
+<p><code>cd mobile-app &amp;&amp; npm install</code>, then <code>npm run web</code> for desktop/browser, or <code>npm start</code> and scan the QR code with Expo Go on Android or iOS.</p>
+</body></html>
