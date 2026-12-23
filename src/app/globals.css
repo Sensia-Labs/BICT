@@ -5,20 +5,20 @@
   --font-display: var(--font-nunito);
 
   /* Brand (from the bict logo) */
-  --color-brand: #413f9f;
-  --color-brand-deep: #33318a;
+  --color-brand: #1e56e0;
+  --color-brand-deep: #1745b8;
   --color-cream: #faf2da;
-  --color-night: #231e45;
+  --color-night: #0c1a3a;
 
-  --color-paper: #f7f5ee;
-  --color-ink: #231e45;
-  --color-ink-soft: #5e5a7d;
-  --color-line: #e7e4ee;
-  --color-teal: #0f7a6c;
-  --color-teal-deep: #0b5c52;
-  --color-cold: #3b6fd8;
-  --color-warm: #e8962e;
-  --color-hot: #d63b2f;
+  --color-paper: #f5f7fb;
+  --color-ink: #0c1a3a;
+  --color-ink-soft: #52607d;
+  --color-line: #e3e8f2;
+  --color-teal: #12a26a;
+  --color-teal-deep: #0e8457;
+  --color-cold: #2fa8e0;
+  --color-warm: #f29d35;
+  --color-hot: #e5484d;
 }
 
 body {
@@ -32,7 +32,7 @@ body {
 
 /* The thermal scale: the product's signature, used sparingly. */
 /* Stops match the 34–39 °C scale: cold below 35.5 (30%), in range to 37.5 (70%). */
-.thermal { background: linear-gradient(90deg, #3b6fd8 0%, #3b6fd8 20%, #0f7a6c 36%, #0f7a6c 64%, #e8962e 78%, #d63b2f 100%); }
+.thermal { background: linear-gradient(90deg, #2fa8e0 0%, #2fa8e0 20%, #12a26a 36%, #12a26a 64%, #f29d35 78%, #e5484d 100%); }
 
 :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 6px; }
 
@@ -51,7 +51,23 @@ body {
 .float-late { animation: float-y 6s ease-in-out 3s infinite; }
 @media (prefers-reduced-motion: reduce) { .float, .float-late { animation: none; } }
 
-.dot-grid { background-image: radial-gradient(#231e4514 1px, transparent 1px); background-size: 22px 22px; }
+.dot-grid { background-image: radial-gradient(#0c1a3a14 1px, transparent 1px); background-size: 22px 22px; }
 
 /* Nunito headings read light at 600; match the chunkier bict wordmark. */
 .font-display.font-semibold { font-weight: 800; }
+
+/* Map pin */
+.bict-pin { position: relative; display: block; width: 28px; height: 28px; }
+.bict-pin-dot { position: absolute; inset: 7px; border-radius: 9999px; background: #1e56e0; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(12,26,58,.35); }
+.bict-pin-pulse { position: absolute; inset: 0; border-radius: 9999px; background: rgba(30,86,224,.25); animation: pin-pulse 2s ease-out infinite; }
+@keyframes pin-pulse { from { transform: scale(.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bict-pin-pulse { animation: none; } }
+.leaflet-container { font-family: var(--font-plex); }
+
+/* HUD frame for the body scan */
+.hud-grid {
+  background-image: linear-gradient(rgba(127,216,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(127,216,255,.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at 35% 50%, black 30%, transparent 80%);
+}
+.hud-corner { position: absolute; width: 18px; height: 18px; border-color: rgba(127,216,255,.5); }

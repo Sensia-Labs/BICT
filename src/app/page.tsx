@@ -14,7 +14,7 @@ export default function Landing() {
     <div className="overflow-x-clip bg-white">
       {/* Floating pill navigation */}
       <div className="fixed inset-x-0 top-4 z-50 px-4">
-        <nav className="mx-auto flex max-w-3xl items-center justify-between rounded-full border border-line bg-white/80 py-2 pl-5 pr-2 shadow-[0_10px_30px_-15px_rgba(35,30,69,.3)] backdrop-blur-md">
+        <nav className="mx-auto flex max-w-3xl items-center justify-between rounded-full border border-line bg-white/80 py-2 pl-5 pr-2 shadow-[0_10px_30px_-15px_rgba(12,26,58,.3)] backdrop-blur-md">
           <Brand />
           <div className="hidden items-center gap-7 text-sm text-ink-soft md:flex">
             <a href="#features" className="hover:text-ink">Features</a>
@@ -28,7 +28,7 @@ export default function Landing() {
       {/* Hero */}
       <header className="relative pt-36 text-center">
         <div className="dot-grid absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" aria-hidden />
-        <div className="absolute left-1/2 top-[420px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#413f9f33,#faf2da80_50%,transparent)] blur-2xl" aria-hidden />
+        <div className="absolute left-1/2 top-[420px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#1e56e033,#faf2da80_50%,transparent)] blur-2xl" aria-hidden />
 
         <div className="relative mx-auto max-w-4xl px-6">
           <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1 text-sm text-ink-soft">
@@ -63,7 +63,7 @@ export default function Landing() {
           <Chip className="float left-[2%] top-10 hidden w-48 lg:block">
             <p className="flex items-center gap-1.5 text-xs text-ink-soft"><HeartPulse size={14} className="text-hot" />Heart rate</p>
             <p className="font-display text-2xl font-semibold tnum">146 <span className="text-xs font-normal text-ink-soft">bpm</span></p>
-            <svg viewBox="0 0 160 28" className="mt-1 h-7 w-full" aria-hidden><polyline points={wave(160, 28)} fill="none" stroke="#d63b2f" strokeWidth="2" strokeLinejoin="round" /></svg>
+            <svg viewBox="0 0 160 28" className="mt-1 h-7 w-full" aria-hidden><polyline points={wave(160, 28)} fill="none" stroke="#e5484d" strokeWidth="2" strokeLinejoin="round" /></svg>
           </Chip>
           <Chip className="float-late right-[2%] top-24 hidden w-52 lg:block">
             <p className="flex items-center gap-1.5 text-xs text-ink-soft"><Flame size={14} className="text-warm" />Z4 Lower limbs</p>
@@ -79,7 +79,7 @@ export default function Landing() {
 
       {/* Stats strip */}
       <section className="relative z-10 -mt-14 px-6">
-        <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-[0_30px_60px_-30px_rgba(35,30,69,.25)] md:grid-cols-4">
+        <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-[0_30px_60px_-30px_rgba(12,26,58,.25)] md:grid-cols-4">
           {[["5", "body zones measured and warmed"], ["2 s", "between readings"], ["24 h", "of history for every zone"], ["0", "apps to install"]].map(([v, l]) => (
             <div key={l} className="bg-white px-6 py-7">
               <dt className="sr-only">{l}</dt>
@@ -127,7 +127,7 @@ export default function Landing() {
             <div className="mt-6 flex items-end gap-6">
               <p className="font-display text-6xl font-semibold tnum">146<span className="ml-1 text-lg font-normal text-white/60">bpm</span></p>
               <svg viewBox="0 0 300 70" className="h-20 flex-1" aria-hidden>
-                <defs><linearGradient id="hr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#d63b2f" stopOpacity=".45" /><stop offset="1" stopColor="#d63b2f" stopOpacity="0" /></linearGradient></defs>
+                <defs><linearGradient id="hr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#e5484d" stopOpacity=".45" /><stop offset="1" stopColor="#e5484d" stopOpacity="0" /></linearGradient></defs>
                 <polygon points={`0,70 ${wave(300, 60)} 300,70`} fill="url(#hr)" />
                 <polyline points={wave(300, 60)} fill="none" stroke="#ff6b5e" strokeWidth="2.5" strokeLinejoin="round" />
               </svg>
@@ -164,10 +164,10 @@ export default function Landing() {
             <h3 className="font-display text-2xl font-semibold">24 hours of history</h3>
             <p className="mt-2 text-ink-soft">Look back over 15 minutes, an hour, six hours or a whole day.</p>
             <svg viewBox="0 0 400 110" className="mt-6 h-28 w-full" aria-hidden>
-              <line x1="0" x2="400" y1="78" y2="78" stroke="#a9c0ef" strokeDasharray="5 5" />
-              <line x1="0" x2="400" y1="18" y2="18" stroke="#f0b3ad" strokeDasharray="5 5" />
-              <polyline points="0,50 40,48 80,55 120,62 160,72 200,84 240,80 280,66 320,55 360,50 400,48" fill="none" stroke="#3b6fd8" strokeWidth="3" strokeLinejoin="round" />
-              <polyline points="0,40 40,42 80,38 120,36 160,40 200,38 240,35 280,37 320,40 360,38 400,36" fill="none" stroke="#0f7a6c" strokeWidth="3" strokeLinejoin="round" />
+              <line x1="0" x2="400" y1="78" y2="78" stroke="#a6dcf5" strokeDasharray="5 5" />
+              <line x1="0" x2="400" y1="18" y2="18" stroke="#f5b5b7" strokeDasharray="5 5" />
+              <polyline points="0,50 40,48 80,55 120,62 160,72 200,84 240,80 280,66 320,55 360,50 400,48" fill="none" stroke="#2fa8e0" strokeWidth="3" strokeLinejoin="round" />
+              <polyline points="0,40 40,42 80,38 120,36 160,40 200,38 240,35 280,37 320,40 360,38 400,36" fill="none" stroke="#12a26a" strokeWidth="3" strokeLinejoin="round" />
             </svg>
           </article>
         </div>

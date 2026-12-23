@@ -32,7 +32,7 @@ export function ZoneList({ zones, onHover }: { zones: Zone[]; onHover: (id: Zone
               </div>
               <div className="w-20 shrink-0 text-right">
                 <p className="font-display text-xl font-bold text-cream tnum">{z.skinTempC !== null ? `${z.skinTempC.toFixed(1)}°` : "--"}</p>
-                <p className="text-[11px]" style={{ color: tone === "off" ? "rgba(250,242,218,.5)" : toneFill[tone] === "#0f7a6c" ? "#4fd1bd" : toneFill[tone] }}>
+                <p className="text-[11px]" style={{ color: tone === "off" ? "rgba(250,242,218,.5)" : toneFill[tone] === "#12a26a" ? "#4ade9b" : toneFill[tone] }}>
                   {z.sensor === "disconnected" ? "Disconnected" : toneLabel[tone]}
                 </p>
               </div>

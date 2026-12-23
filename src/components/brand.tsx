@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 /** The bict mark: a soft four-lobed shape with a smile. */
-export function BrandMark({ size = 32, fill = "#faf2da", smile = "#231e45", className = "" }: { size?: number; fill?: string; smile?: string; className?: string }) {
+export function BrandMark({ size = 32, fill = "#faf2da", smile = "#0c1a3a", className = "" }: { size?: number; fill?: string; smile?: string; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden>
       <path fill={fill} d="M36 0C41 0 45 7 50 7S59 0 64 0C78 0 100 22 100 36C100 41 93 45 93 50S100 59 100 64C100 78 78 100 64 100C59 100 55 93 50 93S41 100 36 100C22 100 0 78 0 64C0 59 7 55 7 50S0 41 0 36C0 22 22 0 36 0Z" />

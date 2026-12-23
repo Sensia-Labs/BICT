@@ -10,7 +10,7 @@ export function zoneTone(z: Zone): ZoneTone {
   return "ok";
 }
 
-export const toneFill: Record<ZoneTone, string> = { ok: "#0f7a6c", cold: "#3b6fd8", hot: "#d63b2f", off: "#b8c6c4" };
+export const toneFill: Record<ZoneTone, string> = { ok: "#12a26a", cold: "#2fa8e0", hot: "#e5484d", off: "#b8c6c4" };
 export const toneText: Record<ZoneTone, string> = { ok: "text-teal", cold: "text-cold", hot: "text-hot", off: "text-ink-soft" };
 export const toneLabel: Record<ZoneTone, string> = { ok: "In range", cold: "Too cold", hot: "Too warm", off: "No reading" };
 

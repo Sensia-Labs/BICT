@@ -19,7 +19,7 @@ function Spark() {
   const pts = beats.map((b, i) => `${(i / (beats.length - 1)) * 200},${40 - ((b - min) / (max - min)) * 40}`).join(" ");
   return (
     <svg viewBox="0 0 200 40" className="h-10 w-full" aria-hidden>
-      <polyline points={pts} fill="none" stroke="#d63b2f" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={pts} fill="none" stroke="#e5484d" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
@@ -103,8 +103,8 @@ export function ZoneScreen() {
       <div className="mt-4 rounded-2xl border border-line p-3">
         <p className="text-[11px] text-ink-soft">Last 30 minutes</p>
         <svg viewBox="0 0 200 60" className="mt-2 h-20 w-full" aria-hidden>
-          <line x1="0" x2="200" y1={60 - ((35.5 - 34.8) / 1.8) * 60} y2={60 - ((35.5 - 34.8) / 1.8) * 60} stroke="#a9c0ef" strokeDasharray="4 4" />
-          <polyline points={path} fill="none" stroke="#3b6fd8" strokeWidth="2.5" strokeLinejoin="round" />
+          <line x1="0" x2="200" y1={60 - ((35.5 - 34.8) / 1.8) * 60} y2={60 - ((35.5 - 34.8) / 1.8) * 60} stroke="#a6dcf5" strokeDasharray="4 4" />
+          <polyline points={path} fill="none" stroke="#2fa8e0" strokeWidth="2.5" strokeLinejoin="round" />
         </svg>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2 text-xs">

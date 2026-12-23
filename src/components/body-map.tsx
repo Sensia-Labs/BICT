@@ -32,7 +32,7 @@ const labelAt = (view: View): Partial<Record<ZoneId, [number, number]>> => ({
 function Figure({ zones, view, dark, active, linked, uid }: { zones: Zone[]; view: View; dark: boolean; active?: ZoneId | null; linked: boolean; uid: string }) {
   const byId = Object.fromEntries(zones.map((z) => [z.id, z])) as Record<ZoneId, Zone>;
   const labels = labelAt(view);
-  const outline = dark ? "rgba(250,242,218,.22)" : "rgba(35,30,69,.14)";
+  const outline = dark ? "rgba(250,242,218,.22)" : "rgba(12,26,58,.14)";
 
   return (
     <g>
@@ -78,7 +78,7 @@ export function BodyMap({
   const w = views.length * 120 + (views.length - 1) * 24;
   const h = captions && views.length > 1 ? 304 : 290;
   const grads: Record<string, [string, string]> = {
-    ok: ["#2bb39f", "#0f7a6c"], cold: ["#6f97ec", "#3b6fd8"], hot: ["#f07a5f", "#d63b2f"], off: ["#cfd2dc", "#a9adbb"],
+    ok: ["#34c38a", "#12a26a"], cold: ["#6cc6f0", "#2fa8e0"], hot: ["#f27a6f", "#e5484d"], off: ["#cfd2dc", "#a9adbb"],
   };
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className={className} role="img" aria-label="Body map of the garment zones, front and back">
@@ -93,7 +93,7 @@ export function BodyMap({
           <Figure zones={zones} view={v} dark={dark} active={active} linked={linked} uid={uid} />
           {captions && views.length > 1 && (
             <text x={60} y={302} textAnchor="middle" fontSize="9" fontWeight="600" letterSpacing=".5"
-              fill={dark ? "rgba(250,242,218,.55)" : "#5e5a7d"}>{v === "front" ? "Front" : "Back"}</text>
+              fill={dark ? "rgba(250,242,218,.55)" : "#52607d"}>{v === "front" ? "Front" : "Back"}</text>
           )}
         </g>
       ))}

@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Bell, LineChart, Settings } from "lucide-react";
+import { Activity, Bell, CircleUserRound, LineChart, Map, Settings } from "lucide-react";
 
 const items = [
   { href: "/dashboard", label: "Live", icon: Activity },
   { href: "/alerts", label: "Alerts", icon: Bell },
+  { href: "/map", label: "Map", icon: Map },
   { href: "/history", label: "History", icon: LineChart },
+  { href: "/profile", label: "Profile", icon: CircleUserRound },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 

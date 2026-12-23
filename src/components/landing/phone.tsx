@@ -29,7 +29,7 @@ export function Phone({
       <span className="absolute -right-[3px] top-[28%] h-[13%] w-[4px] rounded-r-sm" style={{ background: btn }} aria-hidden />
 
       {/* Metal frame */}
-      <div className="absolute inset-0 rounded-[17%/8.2%] p-[3.2px] shadow-[0_60px_90px_-30px_rgba(25,22,60,.55),0_25px_40px_-20px_rgba(25,22,60,.35)]" style={{ background: frame }}>
+      <div className="absolute inset-0 rounded-[17%/8.2%] p-[3.2px] shadow-[0_60px_90px_-30px_rgba(10,24,60,.55),0_25px_40px_-20px_rgba(10,24,60,.35)]" style={{ background: frame }}>
         {/* Black bezel */}
         <div className="relative h-full w-full rounded-[16%/7.8%] bg-black p-[3.5%] shadow-[inset_0_0_0_1px_rgba(255,255,255,.08)]">
           {/* Screen */}
@@ -86,7 +86,7 @@ function TabBar({ active }: { active: string }) {
 /** Small floating glass card placed around the hero phone. */
 export function Chip({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   return (
-    <div className={`absolute z-20 rounded-2xl border border-white/70 bg-white/85 p-3 text-left text-ink shadow-[0_20px_40px_-16px_rgba(35,30,69,.35)] backdrop-blur-md ${className}`} style={style}>
+    <div className={`absolute z-20 rounded-2xl border border-white/70 bg-white/85 p-3 text-left text-ink shadow-[0_20px_40px_-16px_rgba(12,26,58,.35)] backdrop-blur-md ${className}`} style={style}>
       {children}
     </div>
   );
