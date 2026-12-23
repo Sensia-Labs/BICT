@@ -103,7 +103,7 @@ export default function Landing() {
             <h3 className="font-display text-2xl font-semibold">A body map in colour</h3>
             <p className="mt-2 max-w-sm text-white/65">Each zone takes the colour of its skin temperature: blue too cold, green in range, red too warm.</p>
             <div className="mt-8 flex items-end justify-between gap-6">
-              <BodyPhotoMap zones={SAMPLE} linked={false} callouts={false} className="h-80" />
+              <BodyPhotoMap zones={SAMPLE} linked={false} callouts={false} controls={false} className="h-80" />
               <ul className="hidden space-y-3 pb-2 text-sm sm:block">
                 {SAMPLE.map((z) => (
                   <li key={z.id} className="flex items-center justify-between gap-6 rounded-xl bg-white/[.06] px-3 py-2">
