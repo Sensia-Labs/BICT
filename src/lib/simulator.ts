@@ -1,6 +1,6 @@
-import { and, eq, isNull, lt } from "drizzle-orm";
+import { eq, lt } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { evaluate } from "./rules";
+import { saveSnapshot } from "./ingest";
 import type { Snapshot, Zone, ZoneId } from "./types";
 
 export const ZONE_NAMES: Record<ZoneId, string> = {
@@ -69,8 +69,7 @@ class Simulator {
         ? { status: "active", lat: this.lat, lon: this.lon, accuracyM: 12 }
         : { status: "disabled", lat: null, lon: null, accuracyM: null },
     };
-    await db.insert(schema.readings).values(snap);
-    await this.syncAlerts(snap);
+    await saveSnapshot(snap);
 
     // Keep 24 h of readings.
     if (this.tick % 300 === 0) {
@@ -78,22 +77,6 @@ class Simulator {
     }
   }
 
-  private async syncAlerts(snap: Omit<Snapshot, "t">) {
-    const candidates = evaluate(snap);
-    const open = await db.select().from(schema.alerts).where(isNull(schema.alerts.resolvedAt));
-    const openKeys = new Set(open.map((a) => a.key));
-    const activeKeys = new Set(candidates.map((c) => c.key));
-
-    const fresh = candidates.filter((c) => !openKeys.has(c.key));
-    if (fresh.length) await db.insert(schema.alerts).values(fresh.map((c) => ({ ...c, zone: c.zone ?? null })));
-
-    for (const a of open) {
-      if (!activeKeys.has(a.key)) {
-        await db.update(schema.alerts).set({ resolvedAt: new Date() })
-          .where(and(eq(schema.alerts.id, a.id), isNull(schema.alerts.resolvedAt)));
-      }
-    }
-  }
 }
 
 const g = globalThis as unknown as { bictSim?: NodeJS.Timeout };

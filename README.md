@@ -58,3 +58,27 @@ scripts/seed.ts       demo user and default settings
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:seed` | Create the demo user |
 | `npm run typecheck` / `npm run lint` | Run the checks |
+
+## Connecting a module
+
+1. Sign in and open **Devices**.
+2. Enter a name and the module's serial number, then choose **Create key code**.
+3. Enter the key code (for example `BICT-7KQ4-M2XP-9VHD-R3TW`) and the server address in the module's setup. The key code is shown only once; only its SHA-256 hash is stored.
+
+The module sends each reading as JSON:
+
+```http
+POST /api/ingest
+Authorization: Bearer BICT-7KQ4-M2XP-9VHD-R3TW
+Content-Type: application/json
+
+{
+  "zones": [{ "id": "Z1", "skinTempC": 36.6, "heating": "off", "sensor": "ok" }],
+  "bpm": 142,
+  "signalQuality": "good",
+  "batteryPct": 88,
+  "gps": { "lat": 6.1365, "lon": 1.2255, "accuracyM": 12 }
+}
+```
+
+Answers: `201` stored, `401` missing or unknown key code, `422` reading not valid. The module shows as **Connected** on the Devices page for 30 seconds after each reading.

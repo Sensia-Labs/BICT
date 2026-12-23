@@ -5,6 +5,8 @@ export async function proxy(req: NextRequest) {
   const user = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
   const path = req.nextUrl.pathname;
   const isLogin = path.startsWith("/login");
+  // Modules authenticate with their key code inside the route, not with a session.
+  if (path === "/api/ingest") return NextResponse.next();
   const isPublic = path === "/" || isLogin;
   if (!user && !isPublic) {
     if (req.nextUrl.pathname.startsWith("/api/")) {
