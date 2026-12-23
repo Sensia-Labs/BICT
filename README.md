@@ -1,8 +1,42 @@
-# bict Monitor
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.png">
+    <img src="docs/brand/logo-light.png" alt="bict" width="300">
+  </picture>
+</p>
 
-Web dashboard for the bict heated garment. It shows live skin temperature for five body zones, heart rate, battery, connection and GPS, and it raises alerts that staff can acknowledge.
+<hr>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/next.js-16-000000?logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/react-19-149eca?logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/typescript-5-3178c6?logo=typescript&logoColor=white" alt="TypeScript 5">
+  <img src="https://img.shields.io/badge/database-PostgreSQL%20%2B%20Drizzle-1e56e0?logo=postgresql&logoColor=white" alt="PostgreSQL and Drizzle">
+  <img src="https://img.shields.io/badge/runs%20on-web%20%C2%B7%20phone%20%C2%B7%20tablet-c6e86b" alt="Runs on web, phone and tablet">
+  <img src="https://img.shields.io/badge/status-prototype%2C%20simulated%20data-f29d35" alt="Prototype with simulated data">
+</p>
+
+<h3 align="center">The heated garment that keeps every body zone in range. Live on any screen.</h3>
+
+<p align="center">
+  <img src="docs/screenshots/banner.jpg" alt="bict on a laptop and two phones: live monitoring dashboard with the 3D body map, and the alerts list">
+</p>
+
+bict Monitor is the web dashboard for the bict heated garment. It shows live skin temperature for five body zones on a 3D body map, with heart rate, battery, connection and GPS, and it raises alerts that staff can acknowledge. Garment modules connect with a key code.
 
 > **Safety:** the data is simulated and the alert thresholds in `src/lib/thresholds.ts` are placeholders. Health professionals must validate them before any real use.
+
+## Features
+
+- **Live monitoring:** heart rate, average skin temperature, zones in range and battery, updated every 2 seconds
+- **3D body map:** a hologram body you can turn, with each zone coloured by its temperature
+- **Alerts:** prioritised, with acknowledgement that records who handled it
+- **Map:** the wearer's GPS track on a street map
+- **History:** per-zone summaries, charts, an event timeline and CSV export
+- **Devices:** connect a garment module with a one-time key code
+- **Profile:** change name, email and password
+
+![Live monitoring dashboard](docs/screenshots/dashboard.png)
 
 ## Stack
 
@@ -35,17 +69,23 @@ While the server runs, a built-in simulator (`src/lib/simulator.ts`, started fro
 src/
   app/
     page.tsx          public landing page with phone mockups
-    (app)/            signed-in pages: dashboard, zones/[id], alerts, history, settings
+    (app)/            signed-in pages: dashboard, zones/[id], alerts, map, history, devices, profile, settings
     login/            sign-in page
     api/live          latest snapshot, recent series and open alerts (polled every 2 s)
-    api/history       readings for a time range
-    actions.ts        server actions: login, logout, acknowledge alert, GPS toggle
-  components/landing/  phone frame and the app screens shown in it
+    api/track         GPS track for the map
+    api/history       history report, and /export for CSV
+    api/ingest        readings sent by garment modules (key code auth)
+    actions.ts        server actions: sign-in, alerts, GPS, profile, password
+  components/
+    body3d/           3D hologram body map (three.js)
+    map/              Leaflet map
+    landing/          phone frame and the app screens shown in it
   db/                 Drizzle schema and client
-  lib/                types, alert rules, thresholds, simulator, session
+  lib/                types, alert rules, thresholds, simulator, ingest, device keys, session
   proxy.ts            redirects signed-out users to /login
 drizzle/              SQL migrations
 scripts/seed.ts       demo user and default settings
+docs/                 README images and build reviews
 ```
 
 ## Scripts
