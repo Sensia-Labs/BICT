@@ -6,8 +6,8 @@ const display = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: 
 const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
-  title: "bict: the heated garment that watches over the wearer",
-  description: "bict keeps the wearer warm zone by zone and shows care teams skin temperature, heart rate and alerts in real time.",
+  title: "Bict: the heated garment that watches over the wearer",
+  description: "Bict keeps the wearer warm zone by zone and shows care teams skin temperature, heart rate and alerts in real time.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

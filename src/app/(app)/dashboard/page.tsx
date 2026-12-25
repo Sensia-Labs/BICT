@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import { Battery, BatteryLow, BellRing, HeartPulse, Radio, Thermometer, Wifi } from "lucide-react";
 import { useLive } from "@/components/use-live";
-import { BodyPhotoMap } from "@/components/body-photo-map";
 import { Body3D } from "@/components/body3d/body-3d";
 import { LiveMap, useTrack } from "@/components/map/live-map";
 import { ZoneList } from "@/components/zone-list";
@@ -29,7 +28,6 @@ const ago = (t: string) => {
 export default function LivePage() {
   const { data, error } = useLive();
   const [hover, setHover] = useState<ZoneId | null>(null);
-  const [view, setView] = useState<"body" | "3d">("3d");
   const track = useTrack(15);
   const s = data?.snapshot;
 
@@ -104,20 +102,12 @@ export default function LivePage() {
           <div className="relative flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="font-display text-xl font-semibold">Body map</h2>
-              <p className="text-sm text-cream/60">{view === "3d" ? "Drag to turn the body. Point at a zone to highlight it, click to open it." : "Point at a zone to highlight it, click to open it."}</p>
-            </div>
-            <div role="group" aria-label="Body view" className="flex rounded-lg bg-white/10 p-1 text-sm">
-              {(["3d", "body"] as const).map((v) => (
-                <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
-                  className={`rounded-md px-3 py-1 font-medium ${view === v ? "bg-white text-night" : "text-cream/70 hover:text-cream"}`}>{v === "body" ? "Image" : "3D"}</button>
-              ))}
+              <p className="text-sm text-cream/60">Drag to turn the body. Point at a zone to highlight it, click to open it.</p>
             </div>
           </div>
           <div className="relative mt-4">
             <div className="relative h-[480px]">
-              {view === "3d"
-                ? <Body3D zones={s.zones} active={hover} onHover={setHover} />
-                : <BodyPhotoMap zones={s.zones} active={hover} onHover={setHover} className="h-[470px]" />}
+              <Body3D zones={s.zones} active={hover} onHover={setHover} />
               <div className="absolute bottom-0 left-0 flex items-center gap-3 text-xs text-cream/70">
                 <Key c="#2fa8e0" t="Too cold" /><Key c="#12a26a" t="In range" /><Key c="#e5484d" t="Too warm" />
               </div>

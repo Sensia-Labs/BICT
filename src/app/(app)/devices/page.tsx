@@ -53,7 +53,7 @@ async function DeviceList() {
 export default function DevicesPage() {
   return (
     <>
-      <PageHeader title="Devices" description="Connect a B-ICT module so the app receives its readings." />
+      <PageHeader title="Devices" description="Connect a Bict module so the app receives its readings." />
       <div className="grid gap-6 xl:grid-cols-[1fr_400px]">
         <Panel title="Connected modules">
           <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-paper" />}><DeviceList /></Suspense>

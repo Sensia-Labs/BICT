@@ -5,7 +5,7 @@ import { hashKey } from "@/lib/device-keys";
 import { saveSnapshot } from "@/lib/ingest";
 
 /*
- * Endpoint a B-ICT module posts its readings to.
+ * Endpoint a Bict module posts its readings to.
  *   POST /api/ingest
  *   Authorization: Bearer BICT-XXXX-XXXX-XXXX-XXXX
  *   Content-Type: application/json

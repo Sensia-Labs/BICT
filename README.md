@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.png">
-    <img src="docs/brand/logo-light.png" alt="bict" width="300">
+    <img src="docs/brand/logo-light.png" alt="Bict" width="300">
   </picture>
 </p>
 
@@ -19,10 +19,10 @@
 <h3 align="center">The heated garment that keeps every body zone in range. Live on any screen.</h3>
 
 <p align="center">
-  <img src="docs/screenshots/banner.jpg" alt="bict on a laptop and two phones: live monitoring dashboard with the 3D body map, and the alerts list">
+  <img src="docs/screenshots/banner.jpg" alt="Bict on a laptop and two phones: live monitoring dashboard with the 3D body map, and the alerts list">
 </p>
 
-bict Monitor is the web dashboard for the bict heated garment. It shows live skin temperature for five body zones on a 3D body map, with heart rate, battery, connection and GPS, and it raises alerts that staff can acknowledge. Garment modules connect with a key code.
+Bict Monitor is the web dashboard for the Bict heated garment. It shows live skin temperature for five body zones on a 3D body map, with heart rate, battery, connection and GPS, and it raises alerts that staff can acknowledge. Garment modules connect with a key code.
 
 > **Safety:** the data is simulated and the alert thresholds in `src/lib/thresholds.ts` are placeholders. Health professionals must validate them before any real use.
 

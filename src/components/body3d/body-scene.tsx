@@ -157,8 +157,8 @@ function CalloutTracker({ getEl }: { getEl: (id: ZoneId) => CalloutEls }) {
   return null;
 }
 
-export default function BodyScene({ zones, active, onHover, onSelect, autoRotate = true }: {
-  zones: Zone[]; active: ZoneId | null; onHover: (id: ZoneId | null) => void; onSelect?: (id: ZoneId) => void; autoRotate?: boolean;
+export default function BodyScene({ zones, active, onHover, onSelect, autoRotate = true, callouts = true }: {
+  zones: Zone[]; active: ZoneId | null; onHover: (id: ZoneId | null) => void; onSelect?: (id: ZoneId) => void; autoRotate?: boolean; callouts?: boolean;
 }) {
   const els = useRef<Partial<Record<ZoneId, CalloutEls>>>({});
   const slot = (id: ZoneId): CalloutEls => (els.current[id] ??= { dot: null, line: null, tag: null });
@@ -170,10 +170,10 @@ export default function BodyScene({ zones, active, onHover, onSelect, autoRotate
         <BaseRings />
         <OrbitControls enablePan={false} enableZoom={false} autoRotate={autoRotate && active === null} autoRotateSpeed={0.9}
           minPolarAngle={Math.PI / 2.6} maxPolarAngle={Math.PI / 1.9} />
-        <CalloutTracker getEl={slot} />
+        {callouts && <CalloutTracker getEl={slot} />}
       </Canvas>
 
-      <div className="pointer-events-none absolute inset-0">
+      {callouts && <div className="pointer-events-none absolute inset-0">
         {zones.map((z) => {
           const c = toneFill[zoneTone(z)];
           return (
@@ -192,7 +192,7 @@ export default function BodyScene({ zones, active, onHover, onSelect, autoRotate
             </div>
           );
         })}
-      </div>
+      </div>}
     </div>
   );
 }
