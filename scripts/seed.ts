@@ -6,7 +6,7 @@ import { sql } from "drizzle-orm";
 
 async function main() {
   const { db, schema } = await import("../src/db");
-  const hash = await bcrypt.hash("bict1234", 10);
+  const hash = await bcrypt.hash("bict1234", 12);
   await db.insert(schema.users)
     .values({ email: "staff@bict.local", name: "Demo Staff", passwordHash: hash })
     .onConflictDoNothing();

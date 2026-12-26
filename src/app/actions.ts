@@ -2,23 +2,38 @@
 
 import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db, schema } from "@/db";
 import { requireUser } from "@/lib/auth";
 import { SESSION_COOKIE, signSession } from "@/lib/session";
+import { rateLimit, rateLimitReset } from "@/lib/rate-limit";
+
+const BCRYPT_COST = 12;
+
+/** Best-effort client IP, for per-client rate limiting. */
+async function clientIp() {
+  const h = await headers();
+  return h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "unknown";
+}
 
 const LoginInput = z.object({ email: z.email(), password: z.string().min(1) });
 
 export async function login(_: { error?: string } | undefined, form: FormData) {
+  // Throttle sign-in attempts so passwords cannot be guessed at speed.
+  const ip = await clientIp();
+  const limit = rateLimit(`login:${ip}`, 8, 300);
+  if (!limit.ok) return { error: `Too many attempts. Try again in ${Math.ceil(limit.retryAfterS / 60)} min.` };
+
   const parsed = LoginInput.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: "Enter a valid email and password." };
   const [user] = await db.select().from(schema.users).where(eq(schema.users.email, parsed.data.email.toLowerCase()));
   if (!user || !(await bcrypt.compare(parsed.data.password, user.passwordHash))) {
     return { error: "Incorrect email or password." };
   }
+  rateLimitReset(`login:${ip}`);
   const token = await signSession({ id: user.id, email: user.email, name: user.name });
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: 60 * 60 * 12,
@@ -87,6 +102,8 @@ const PasswordInput = z.object({
 
 export async function changePassword(_: FormState, form: FormData): Promise<FormState> {
   const me = await requireUser();
+  const limit = rateLimit(`pwd:${me.id}`, 6, 300);
+  if (!limit.ok) return { fieldErrors: { current: `Too many attempts. Try again in ${Math.ceil(limit.retryAfterS / 60)} min.` } };
   const parsed = PasswordInput.safeParse({ current: form.get("current"), next: form.get("next"), confirm: form.get("confirm") });
   if (!parsed.success) {
     const f = parsed.error.flatten().fieldErrors;
@@ -100,7 +117,7 @@ export async function changePassword(_: FormState, form: FormData): Promise<Form
     return { fieldErrors: { next: "Choose a password different from the current one." } };
   }
   await db.update(schema.users)
-    .set({ passwordHash: await bcrypt.hash(parsed.data.next, 10), passwordChangedAt: new Date() })
+    .set({ passwordHash: await bcrypt.hash(parsed.data.next, BCRYPT_COST), passwordChangedAt: new Date() })
     .where(eq(schema.users.id, me.id));
   revalidatePath("/profile");
   return { ok: "Password changed." };

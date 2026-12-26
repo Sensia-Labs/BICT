@@ -12,3 +12,10 @@ export async function requireUser() {
   if (!user) redirect("/login");
   return user;
 }
+
+/** For API route handlers: the signed-in user, or a 401 Response to return. */
+export async function requireApiUser() {
+  const user = await currentUser();
+  if (!user) return { user: null, res: Response.json({ error: "unauthorized" }, { status: 401 }) };
+  return { user, res: null as null };
+}
