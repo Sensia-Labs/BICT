@@ -11,7 +11,7 @@ export const users = pgTable("users", {
   passwordChangedAt: timestamp("password_changed_at", { withTimezone: true }),
 });
 
-/** A B-ICT module (the electronics in the garment) allowed to send readings. */
+/** A Bict module (the electronics in the garment) allowed to send readings. */
 export const devices = pgTable("devices", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),

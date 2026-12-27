@@ -3,9 +3,14 @@ import { z } from "zod";
 import { db, schema } from "@/db";
 import { hashKey } from "@/lib/device-keys";
 import { saveSnapshot } from "@/lib/ingest";
+import { rateLimit } from "@/lib/rate-limit";
+
+function clientIp(req: Request) {
+  return req.headers.get("x-forwarded-for")?.split(",")[0].trim() || req.headers.get("x-real-ip") || "unknown";
+}
 
 /*
- * Endpoint a B-ICT module posts its readings to.
+ * Endpoint a Bict module posts its readings to.
  *   POST /api/ingest
  *   Authorization: Bearer BICT-XXXX-XXXX-XXXX-XXXX
  *   Content-Type: application/json
@@ -31,6 +36,11 @@ const Reading = z.object({
 });
 
 export async function POST(req: Request) {
+  // Cap requests per client so a wrong or leaked key cannot flood the database,
+  // and key codes cannot be guessed at speed.
+  const limit = rateLimit(`ingest:${clientIp(req)}`, 60, 60);
+  if (!limit.ok) return Response.json({ error: "Too many requests." }, { status: 429, headers: { "Retry-After": String(limit.retryAfterS) } });
+
   const key = req.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!key) return Response.json({ error: "Send the module's key code as 'Authorization: Bearer <key>'." }, { status: 401 });
 

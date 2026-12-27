@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** The bict mark: a soft four-lobed shape with a smile. */
+/** The Bict mark: a soft four-lobed shape with a smile. */
 export function BrandMark({ size = 32, fill = "#faf2da", smile = "#0c1a3a", className = "" }: { size?: number; fill?: string; smile?: string; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" className={className} aria-hidden>
@@ -10,11 +10,11 @@ export function BrandMark({ size = 32, fill = "#faf2da", smile = "#0c1a3a", clas
   );
 }
 
-/** Logo: mark plus the lowercase "bict" wordmark. On light backgrounds the mark sits on an indigo tile. */
+/** Logo: mark plus the "Bict" wordmark. On light backgrounds the mark sits on an indigo tile. */
 export function Brand({ href = "/", light = false, size = "md" }: { href?: string; light?: boolean; size?: "md" | "lg" }) {
   const s = size === "lg" ? 34 : 28;
   return (
-    <Link href={href} className="inline-flex w-fit items-center gap-2 self-start" aria-label="bict home">
+    <Link href={href} className="inline-flex w-fit items-center gap-2 self-start" aria-label="Bict home">
       {light ? (
         <BrandMark size={s} />
       ) : (
@@ -22,7 +22,7 @@ export function Brand({ href = "/", light = false, size = "md" }: { href?: strin
           <BrandMark size={s - 6} />
         </span>
       )}
-      <span className={`font-display font-bold leading-none tracking-tight ${size === "lg" ? "text-3xl" : "text-2xl"} ${light ? "text-cream" : "text-ink"}`}>bict</span>
+      <span className={`font-display font-bold leading-none tracking-tight ${size === "lg" ? "text-3xl" : "text-2xl"} ${light ? "text-cream" : "text-ink"}`}>Bict</span>
     </Link>
   );
 }

@@ -4,7 +4,7 @@
   --font-sans: var(--font-plex);
   --font-display: var(--font-nunito);
 
-  /* Brand (from the bict logo) */
+  /* Brand (from the Bict logo) */
   --color-brand: #1e56e0;
   --color-brand-deep: #1745b8;
   --color-cream: #faf2da;
@@ -53,7 +53,7 @@ body {
 
 .dot-grid { background-image: radial-gradient(#0c1a3a14 1px, transparent 1px); background-size: 22px 22px; }
 
-/* Nunito headings read light at 600; match the chunkier bict wordmark. */
+/* Nunito headings read light at 600; match the chunkier Bict wordmark. */
 .font-display.font-semibold { font-weight: 800; }
 
 /* Map pin */

@@ -1,5 +1,4 @@
 import { Bell, Flame, HeartPulse, Unplug } from "lucide-react";
-import { BodyMap } from "@/components/body-map";
 import { scalePos, toneText, zoneTone } from "@/lib/status";
 import type { Zone } from "@/lib/types";
 
@@ -31,8 +30,10 @@ export function LiveScreen() {
         <p className="font-display text-lg font-semibold">Live</p>
         <span className="flex items-center gap-1.5 text-[10px] text-ink-soft"><span className="h-1.5 w-1.5 rounded-full bg-teal" />Updated now</span>
       </div>
-      <div className="mt-2 rounded-2xl bg-paper p-3">
-        <BodyMap zones={SAMPLE} linked={false} className="mx-auto h-36 w-auto" />
+      <div className="mt-2 rounded-2xl bg-[#02050d] p-2">
+        {/* Snapshot of the 3D body map, which is too heavy to run inside every mockup. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/body/body-3d.png" alt="3D body map" className="mx-auto h-36 w-auto" />
       </div>
       <div className="mt-3 rounded-2xl border border-line p-3">
         <div className="flex items-center justify-between text-[11px] text-ink-soft">

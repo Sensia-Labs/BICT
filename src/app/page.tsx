@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Bell, Check, Flame, HeartPulse, Laptop, MapPin, ShieldCheck, Smartphone } from "lucide-react";
 import { Brand } from "@/components/brand";
-import { BodyPhotoMap } from "@/components/body-photo-map";
+import { BodyTile } from "@/components/landing/body-tile";
 import { Chip, Phone } from "@/components/landing/phone";
 import { AlertsScreen, LiveScreen, SAMPLE, ZoneScreen } from "@/components/landing/screens";
 
@@ -38,7 +38,7 @@ export default function Landing() {
             Warmth where it’s needed. Answers when it matters.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">
-            bict warms the body zone by zone and sends skin temperature, heart rate and alerts to your care team every two seconds.
+            Bict warms the body zone by zone and sends skin temperature, heart rate and alerts to your care team every two seconds.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link href="/login" className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-medium text-white hover:bg-brand-deep">
@@ -103,7 +103,7 @@ export default function Landing() {
             <h3 className="font-display text-2xl font-semibold">A body map in colour</h3>
             <p className="mt-2 max-w-sm text-white/65">Each zone takes the colour of its skin temperature: blue too cold, green in range, red too warm.</p>
             <div className="mt-8 flex items-end justify-between gap-6">
-              <BodyPhotoMap zones={SAMPLE} linked={false} callouts={false} controls={false} className="h-80" />
+              <div className="h-80"><BodyTile zones={SAMPLE} /></div>
               <ul className="hidden space-y-3 pb-2 text-sm sm:block">
                 {SAMPLE.map((z) => (
                   <li key={z.id} className="flex items-center justify-between gap-6 rounded-xl bg-white/[.06] px-3 py-2">
@@ -206,7 +206,7 @@ export default function Landing() {
           <div>
             <h2 className="font-display text-2xl font-semibold">A prototype, not yet a medical device</h2>
             <p className="mt-2 max-w-3xl leading-relaxed text-ink-soft">
-              The dashboard runs on simulated data for now. Temperature and heart-rate limits are placeholders that health professionals must define and validate before bict is used with anyone.
+              The dashboard runs on simulated data for now. Temperature and heart-rate limits are placeholders that health professionals must define and validate before Bict is used with anyone.
             </p>
           </div>
         </div>
@@ -231,7 +231,7 @@ export default function Landing() {
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-10 text-sm text-ink-soft">
         <Brand />
-        <p>© {new Date().getFullYear()} Sensia Labs. bict heated monitoring garment.</p>
+        <p>© {new Date().getFullYear()} Sensia Labs. Bict heated monitoring garment.</p>
       </footer>
     </div>
   );
